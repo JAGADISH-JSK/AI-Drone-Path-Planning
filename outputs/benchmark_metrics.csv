@@ -1,0 +1,11 @@
+scenario,mode,success,path_length_m,straight_line_m,navigation_time_s,collision_count,replan_count,mean_replan_time_ms,max_replan_time_ms,min_clearance_m,termination_reason
+Pop-Up Surprise,Static A* (Baseline),False,46.46,46.68,10.75,1,0,0.0,0.0,0.0,Reached goal destination
+Pop-Up Surprise,Dynamic A* + OpenCV,True,49.45,46.68,11.25,0,14,44.11,93.39,1.53,Reached goal destination
+Urban Corridor,Static A* (Baseline),False,46.58,45.28,11.0,2,0,0.0,0.0,0.0,Reached goal destination
+Urban Corridor,Dynamic A* + OpenCV,True,54.79,45.28,12.75,0,17,58.5,106.46,0.4,Reached goal destination
+Dynamic Warehouse,Static A* (Baseline),False,37.86,33.0,9.75,2,0,0.0,0.0,0.0,Reached goal destination
+Dynamic Warehouse,Dynamic A* + OpenCV,True,46.22,33.0,12.0,0,16,63.57,164.78,0.9,Reached goal destination
+Forest Canopy Slalom,Static A* (Baseline),False,46.54,46.67,10.5,2,0,0.0,0.0,0.0,Reached goal destination
+Forest Canopy Slalom,Dynamic A* + OpenCV,True,49.4,46.67,11.25,0,7,48.29,82.25,1.13,Reached goal destination
+Multi-Threat Canyon,Static A* (Baseline),False,48.08,46.68,11.0,2,0,0.0,0.0,0.0,Reached goal destination
+Multi-Threat Canyon,Dynamic A* + OpenCV,True,50.34,46.68,11.5,0,10,28.0,108.54,0.31,Reached goal destination
