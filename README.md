@@ -26,11 +26,29 @@
 
 ## Quick Start
 
-### 1. Run the Interactive Streamlit Dashboard
+### 1. Run the React + FastAPI Application
 ```powershell
-python -m streamlit run app.py
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
-In the Mission simulator sidebar, choose an obstacle scenario and set the pickup/start position and destination as XYZ coordinates in meters (Z is altitude). On the area map, choose **Pickup / Start** or **Destination** and click any grid cell in the displayed map area. Review the green A* route before clicking **Run mission**. **Dynamic A* + OpenCV** can attempt to replan when the onboard camera detects an obstacle; **Static A* (Baseline)** does not replan. In Microsoft AirSim mode, the map area expands around the current drone and supported Blocks actors (TemplateCube, Cone, Cylinder, and OrangeBall), and the starting point defaults to the current drone position. Their sizes are approximated from actor scale, unsupported scene objects may be missing. AirSim uses the camera's reported pose when projecting depth into the map, follows longer A* waypoint segments with position control at a maximum of 2 m/s, and plans with extra obstacle clearance. Verify the scene map before flight; camera detection and replanning are best-effort rather than collision-proof.
+Open `http://127.0.0.1:8000`. Choose a scenario, set the pickup and destination coordinates, and select **Plan route** to inspect the large pan-and-zoom map. The green route, blue pickup marker, amber destination marker, red obstacles, and live drone position remain visible at the full map scale. Select **Run mission** to animate the planned flight and dynamic replanning.
+
+To use Microsoft AirSim:
+
+1. Start the AirSim Unreal environment and confirm its RPC server is listening on `127.0.0.1:41451`.
+2. Install the optional client in the project environment with `python -m pip install airsim`.
+3. In the browser, select **Microsoft AirSim** as the backend.
+4. The app reads the live supported Blocks actors (`TemplateCube`, `Cone`, `Cylinder`, and `OrangeBall`), current drone position, and scene-derived bounds. It does not mix those actors with preset scenario obstacles.
+5. Review the live map and destination before selecting **Run mission**. AirSim missions use static A* planning only; dynamic replanning is disabled because the live scene actors are treated as static obstacles. Set the **Flight altitude** field in the browser; the planner and flight controller keep the drone at that single altitude and follow one continuous path at up to 2 m/s. The map polls the live drone position, keeps the route and destination visible, and does not stop between individual planned waypoints. Every new mission first returns from its current location to the entered pickup point; it does not reset the AirSim scene to the simulator origin. The live output panel shows route status, mapped object count, distance to the destination, and a clear **Destination reached** result after completion.
+
+AirSim scene actors are approximations based on their pose and scale; unsupported scene objects are omitted.
+
+For frontend development:
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+The Vite development server proxies `/api` requests to FastAPI on port `8000`.
 
 ### 2. Run CLI Missions & Benchmarks
 ```powershell
@@ -47,4 +65,10 @@ python cli.py check-airsim
 ### 3. Run Automated Tests
 ```powershell
 python -m pytest -v
+```
+
+Build the production frontend after changing React or Tailwind code:
+```powershell
+cd frontend
+npm run build
 ```

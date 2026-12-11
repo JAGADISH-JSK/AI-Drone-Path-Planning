@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e2e8f0;
+  background: #020617;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 26rem), #020617;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.panel {
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 1.25rem;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+}
+
+.panel-heading {
+  margin-bottom: 1.25rem;
+}
+
+.panel-heading h2 {
+  margin-top: 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: #f8fafc;
+}
+
+.panel-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.field-label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid #334155;
+  border-radius: 0.7rem;
+  background: #020617;
+  padding: 0.65rem 0.75rem;
+  color: #f8fafc;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  border-radius: 0.75rem;
+  padding: 0.72rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: 150ms ease;
+}
+
+.primary-button {
+  border: 1px solid #22c55e;
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #22c55e;
+}
+
+.secondary-button {
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: #64748b;
+  background: #334155;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.map-control {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #475569;
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
+}
+
+.map-control:hover {
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+}

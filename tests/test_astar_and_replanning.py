@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 import numpy as np
 
-from src.environment.models import CameraFrame, Obstacle3D, ObstacleShape, WorldSpec
+from src.environment.models import CameraFrame, DroneState, Obstacle3D, ObstacleShape, WorldSpec
 from src.environment.voxel_grid import VoxelGrid3D
 from src.planning.astar_3d import AStar3DPlanner, PlanResult
 from src.planning.collision import CollisionCheckResult
@@ -232,10 +232,75 @@ def test_airsim_uses_capped_velocity_commands_for_closed_loop_waypoints():
     backend.step_towards((10.0, 0.0, 0.0), dt=0.25)
 
     command = backend.client.moveToPositionAsync.call_args
-    assert command.args[:4] == (10.0, -0.0, -0.0, 2.0)
+    assert command.args[:4] == (10.0, -0.0, -4.0, 2.0)
     assert command.kwargs["timeout_sec"] >= 10.0 / 2.0 * 4.0 + 2.0
     assert command.kwargs["drivetrain"] == 0
     assert command.kwargs["yaw_mode"] == (False, 0.0)
+
+
+def test_airsim_reset_repositions_to_requested_pickup_without_scene_reset():
+    world = WorldSpec(
+        name="AirSimPickup",
+        description="AirSim pickup reposition test",
+        start=(12.0, 8.0, 3.0),
+        goal=(20.0, 18.0, 3.0),
+        cruise_speed_mps=2.0,
+    )
+    backend = object.__new__(AirSimBackend)
+    backend.world = world
+    backend.vehicle_name = ""
+    backend.speed_mps = 2.0
+    backend._sim_time = 0.0
+    backend._collided = True
+    backend._airsim = SimpleNamespace()
+    backend.client = Mock()
+    backend.get_drone_state = Mock(
+        return_value=DroneState(position=world.start, timestamp=0.0)
+    )
+    backend.check_collision = Mock(return_value=(False, float("inf")))
+
+    state = backend.reset()
+
+    backend.client.reset.assert_not_called()
+    backend.client.enableApiControl.assert_called_once_with(True, "")
+    backend.client.armDisarm.assert_called_once_with(True, "")
+    command = backend.client.moveToPositionAsync.call_args
+    assert command.args[:4] == (12.0, -8.0, -3.0, 2.0)
+    assert state.position == world.start
+    assert not backend._collided
+
+
+def test_airsim_uses_one_continuous_path_command():
+    world = WorldSpec(
+        name="AirSimContinuous",
+        description="AirSim continuous route test",
+        start=(0.0, 0.0, 2.0),
+        goal=(10.0, 10.0, 2.0),
+        cruise_speed_mps=2.0,
+    )
+    backend = object.__new__(AirSimBackend)
+    backend.world = world
+    backend.vehicle_name = ""
+    backend.speed_mps = 2.0
+    backend._sim_time = 0.0
+    backend._airsim = SimpleNamespace(
+        Vector3r=lambda x, y, z: (x, y, z),
+        DrivetrainType=SimpleNamespace(ForwardOnly=0),
+        YawMode=lambda is_rate, yaw_or_rate: (is_rate, yaw_or_rate),
+    )
+    backend.client = Mock()
+    backend.client.moveOnPathAsync.return_value = SimpleNamespace(join=Mock())
+    backend.get_drone_state = Mock(
+        return_value=DroneState(position=world.goal, timestamp=1.0)
+    )
+
+    states = backend.follow_path(
+        [(0.0, 0.0, 2.0), (5.0, 5.0, 2.0), (10.0, 10.0, 2.0)]
+    )
+
+    backend.client.moveOnPathAsync.assert_called_once()
+    assert backend.client.moveToPositionAsync.call_count == 0
+    assert len(states) == 1
 
 
 def test_perception_projects_pixels_using_camera_world_rotation():
@@ -325,6 +390,21 @@ def test_airsim_scene_map_bounds_include_scene_objects_and_drone_position():
     assert bounds_max == (50.0, 74.0, 12.0)
 
 
+def test_airsim_scene_map_bounds_include_negative_drone_altitude():
+    obstacle = Obstacle3D(
+        "Ground-Block",
+        (5.0, 5.0, 1.0),
+        (2.0, 2.0, 2.0),
+    )
+    bounds_min, bounds_max = scene_map_bounds(
+        [obstacle],
+        current_position=(0.0, 0.0, -0.7),
+        margin_m=10.0,
+    )
+
+    assert bounds_min[2] == -3.7
+
+
 def test_mission_stops_after_first_collision():
     world = WorldSpec(
         name="CollisionStop",
@@ -401,3 +481,28 @@ def test_preflight_route_avoids_static_obstacles_visible_on_scenario_map():
         not pipe.voxel_grid.is_occupied_world(point)
         for point in plan.path
     )
+
+
+def test_fixed_altitude_planning_keeps_air_sim_route_level():
+    world = WorldSpec(
+        name="FixedAltitude",
+        description="AirSim route stays at one altitude",
+        bounds_min=(0.0, 0.0, 0.0),
+        bounds_max=(20.0, 20.0, 12.0),
+        resolution=1.0,
+        start=(2.0, 2.0, 2.0),
+        goal=(18.0, 18.0, 2.0),
+        cruise_speed_mps=2.0,
+    )
+    pipe = NavigationPipeline(
+        world=world,
+        enable_dynamic_replanning=False,
+        capture_visuals=False,
+        fixed_altitude_m=2.0,
+    )
+
+    plan = pipe.planner.plan(world.start, world.goal, pipe.voxel_grid)
+
+    assert plan.success
+    assert pipe.voxel_grid.shape[2] == 1
+    assert all(point[2] == 2.0 for point in plan.path)

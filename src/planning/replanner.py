@@ -57,6 +57,7 @@ class NavigationPipeline:
         capture_visuals: bool = True,
         include_unknown_static_obstacles: bool = False,
         waypoint_spacing_m: float = 1.5,
+        fixed_altitude_m: float | None = None,
     ) -> None:
         if not math.isfinite(waypoint_spacing_m) or waypoint_spacing_m <= 0.0:
             raise ValueError("waypoint_spacing_m must be a finite positive distance")
@@ -70,9 +71,25 @@ class NavigationPipeline:
         self.capture_visuals = capture_visuals
 
         inflation_radius = world.drone_radius + safety_margin_m
+        grid_bounds_min = world.bounds_min
+        grid_bounds_max = world.bounds_max
+        if fixed_altitude_m is not None:
+            if not math.isfinite(fixed_altitude_m):
+                raise ValueError("fixed_altitude_m must be finite")
+            grid_bounds_min = (
+                world.bounds_min[0],
+                world.bounds_min[1],
+                fixed_altitude_m - 0.5,
+            )
+            grid_bounds_max = (
+                world.bounds_max[0],
+                world.bounds_max[1],
+                fixed_altitude_m + 0.5,
+            )
+
         self.voxel_grid = VoxelGrid3D(
-            bounds_min=world.bounds_min,
-            bounds_max=world.bounds_max,
+            bounds_min=grid_bounds_min,
+            bounds_max=grid_bounds_max,
             resolution=world.resolution,
             inflation_radius_m=inflation_radius,
         )
@@ -141,6 +158,61 @@ class NavigationPipeline:
             leg_paths.append(leg_path)
             initial_path.extend(leg_path if not initial_path else leg_path[1:])
             leg_start = leg_goal
+
+        follow_path = getattr(self.backend, "follow_path", None)
+        if not self.enable_dynamic_replanning and callable(follow_path):
+            state = self.backend.reset()
+            trajectory = [state.position]
+            flown_states = follow_path(initial_path[1:])
+            trajectory.extend(drone_state.position for drone_state in flown_states)
+            final_state = flown_states[-1] if flown_states else state
+            colliding, clearance = self.backend.check_collision()
+            reached_goal = (
+                float(
+                    np.linalg.norm(
+                        np.asarray(final_state.position) - np.asarray(self.world.goal)
+                    )
+                )
+                <= self.goal_tolerance_m
+            )
+            steps = [
+                MissionStep(
+                    step_index=index,
+                    timestamp=drone_state.timestamp,
+                    drone_state=drone_state,
+                    active_path=list(initial_path),
+                    detected_obstacles=[],
+                    obstacle_positions={
+                        obstacle.obstacle_id: position
+                        for obstacle, position in self.backend.get_active_obstacles()
+                    },
+                )
+                for index, drone_state in enumerate([state, *flown_states])
+            ]
+            termination_reason = (
+                "Collision detected; mission stopped"
+                if colliding
+                else "Reached all mission waypoints"
+                if reached_goal
+                else "Destination not reached"
+            )
+            return MissionResult(
+                scenario_name=self.world.name,
+                mode_label="Static A* (Continuous AirSim path)",
+                success=reached_goal and not colliding,
+                reached_goal=reached_goal,
+                collision_count=1 if colliding else 0,
+                total_path_length_m=compute_path_length(trajectory),
+                straight_line_distance_m=route_distance,
+                navigation_time_s=final_state.timestamp,
+                initial_plan_time_ms=initial_plan_time_ms,
+                min_clearance_m=clearance,
+                trajectory=trajectory,
+                initial_path=initial_path,
+                steps=steps,
+                route_waypoints=route_waypoints,
+                termination_reason=termination_reason,
+            )
 
         state = self.backend.reset()
         leg_idx = 0

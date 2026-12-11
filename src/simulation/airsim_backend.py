@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import socket
+import threading
 import numpy as np
 
 from src.environment.models import (
@@ -115,7 +116,13 @@ def scene_map_bounds(
     xy_positions = np.asarray([point[:2] for point in positions])
     lower_xy = np.min(xy_positions, axis=0) - margin_m
     upper_xy = np.max(xy_positions, axis=0) + margin_m
-    bounds_min = (float(lower_xy[0]), float(lower_xy[1]), 0.0)
+    lowest_z = min(lower_z)
+    lower_z_value = min(lower_z) - 3.0 if lowest_z < 0.0 else 0.0
+    bounds_min = (
+        float(lower_xy[0]),
+        float(lower_xy[1]),
+        float(lower_z_value),
+    )
     bounds_max = (
         float(upper_xy[0]),
         float(upper_xy[1]),
@@ -191,7 +198,6 @@ class AirSimBackend:
         return (float(pt[0]), float(-pt[1]), float(-pt[2]))
 
     def reset(self) -> DroneState:
-        self.client.reset()
         self.client.enableApiControl(True, self.vehicle_name)
         self.client.armDisarm(True, self.vehicle_name)
         self.client.takeoffAsync(vehicle_name=self.vehicle_name).join()
@@ -280,6 +286,8 @@ class AirSimBackend:
         if not math.isfinite(dt) or dt <= 0.0:
             raise ValueError("dt must be a finite positive duration")
 
+        flight_altitude_m = max(2.0, self.world.start[2])
+        target = (target[0], target[1], flight_altitude_m)
         current_state = self.get_drone_state()
         current_ned = np.asarray(self._world_to_ned(current_state.position))
         target_ned = np.asarray(self._world_to_ned(target))
@@ -303,6 +311,64 @@ class AirSimBackend:
             self.client.hoverAsync(vehicle_name=self.vehicle_name).join()
         self._sim_time += dt
         return self.get_drone_state()
+
+    def follow_path(
+        self,
+        path: list[tuple[float, float, float]],
+        on_state=None,
+    ) -> list[DroneState]:
+        if len(path) < 2:
+            state = self.get_drone_state()
+            if on_state is not None:
+                on_state(state)
+            return [state]
+
+        flight_altitude_m = max(2.0, self.world.start[2])
+        points = [
+            self._airsim.Vector3r(
+                *self._world_to_ned((point[0], point[1], flight_altitude_m))
+            )
+            for point in path
+        ]
+        path_length_m = sum(
+            math.dist(path[index - 1], path[index])
+            for index in range(1, len(path))
+        )
+        timeout_s = max(10.0, path_length_m / self.speed_mps * 4.0 + 5.0)
+        future = self.client.moveOnPathAsync(
+            points,
+            self.speed_mps,
+            timeout_sec=timeout_s,
+            drivetrain=self._airsim.DrivetrainType.ForwardOnly,
+            yaw_mode=self._airsim.YawMode(False, 0.0),
+            vehicle_name=self.vehicle_name,
+        )
+
+        completed = threading.Event()
+
+        def wait_for_completion() -> None:
+            try:
+                future.join()
+            finally:
+                completed.set()
+
+        waiter = threading.Thread(target=wait_for_completion, daemon=True)
+        waiter.start()
+        states: list[DroneState] = []
+        while not completed.wait(0.2):
+            self._sim_time += 0.2
+            state = self.get_drone_state()
+            states.append(state)
+            if on_state is not None:
+                on_state(state)
+        waiter.join()
+
+        final_state = self.get_drone_state()
+        if not states or states[-1].position != final_state.position:
+            states.append(final_state)
+        if on_state is not None and states:
+            on_state(states[-1])
+        return states
 
     def check_collision(self) -> tuple[bool, float]:
         info = self.client.simGetCollisionInfo(vehicle_name=self.vehicle_name)
