@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Drone Path Planning Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This directory contains the React, TypeScript, Vite, and Tailwind CSS frontend for the AI Drone Path Planning application.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+The frontend expects the FastAPI backend at `http://127.0.0.1:8000`. Vite proxies `/api` requests to that server.
+
+## Production Build
+
+```powershell
+npm run build
+```
+
+The generated `dist/` directory is served by FastAPI when the backend starts.
+
+## Commands
+
+```powershell
+npm run dev      # Start development server
+npm run build    # Type-check and create a production build
+npm run lint     # Run Oxlint
+npm run preview  # Preview the production build
+```
+
+## Main Files
+
+- `src/App.tsx` — dashboard layout and mission controls
+- `src/api.ts` — FastAPI request functions
+- `src/components/MissionMap.tsx` — pan-and-zoom map and live drone marker
+- `src/types.ts` — API and application types
+- `src/index.css` — Tailwind and custom styles
+- `vite.config.ts` — Vite and API proxy configuration

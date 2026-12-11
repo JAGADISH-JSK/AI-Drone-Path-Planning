@@ -1,74 +1,319 @@
-# AI-Based Drone Path Planning and Obstacle Avoidance
+# AI Drone Path Planning and Obstacle Avoidance
 
-**Simulation-Based Autonomous Navigation** implementing 3D A* path planning, OpenCV depth/RGB obstacle mapping, lookahead collision checking, and dynamic replanning—with a built-in 3D virtual drone engine and a plug-and-play Microsoft AirSim backend.
+A full-stack drone navigation project that combines a React dashboard, FastAPI backend, 3D A* path planning, obstacle mapping, and Microsoft AirSim flight control.
 
-## Architecture & Methodology Pipeline
+The application allows a user to:
 
-1. **Simulation Environment** (`src/simulation/`)
-   - `VirtualDroneBackend`: Built-in 3D kinematics, static/dynamic/pop-up obstacle simulation, and vectorized raycasted forward RGB + metric Depth camera.
-   - `AirSimBackend`: Microsoft AirSim (`airsim.MultirotorClient`) adapter mapping AirSim NED coordinates and `Scene`/`DepthPerspective` camera streams to the same pipeline.
-2. **Obstacle Mapping** (`src/perception/opencv_mapper.py`, `src/environment/voxel_grid.py`)
-   - Segments above-ground obstacles using OpenCV morphological filtering & contour detection (`cv2.morphologyEx`, `cv2.findContours`), annotates a live HUD with `CRITICAL` / `WARNING` / `SAFE` proximity tags, projects depth pixels to 3D world coordinates, and updates a safety-inflated `VoxelGrid3D` using camera-frustum free-space ray clearing.
-3. **A* Path Planning** (`src/planning/astar_3d.py`)
-   - 26-connected 3D A* with diagonal corner-cut prevention and line-of-sight path smoothing.
-4. **Collision Checking** (`src/planning/collision.py`)
-   - Continuous lookahead segment & safety-costmap inspection along the active trajectory.
-5. **Dynamic Replanning** (`src/planning/replanner.py`)
-   - Re-plans collision-free 3D routes on the fly whenever unexpected or moving obstacles block the corridor, logging exact replanning latency (`ms`).
+- Select a virtual scenario or a live AirSim environment.
+- Enter pickup and destination coordinates.
+- Choose a safe flight altitude.
+- View obstacles, the planned route, pickup point, and destination on a pan-and-zoom map.
+- Run a mission and watch the drone move live.
+- See route status, mapped objects, distance to the destination, and mission completion.
 
-## Evaluation Metrics
+## Technology Stack
 
-- **Path Length**: Total 3D distance travelled (`m`)
-- **Navigation Time**: Simulated flight time to reach destination (`s`)
-- **Collision Count**: Number of collisions / safety-envelope breaches
-- **Success Rate**: Percentage of collision-free arrivals across scenarios
-- **Replanning Time**: Mean and max time to generate an alternate route (`ms`)
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Path planning | 3D A* on a voxel occupancy grid |
+| Obstacle mapping | OpenCV and depth/RGB camera data |
+| Simulation | Built-in virtual drone backend |
+| Live flight | Microsoft AirSim |
 
-## Quick Start
+## How the System Works
 
-### 1. Run the React + FastAPI Application
-```powershell
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+1. The frontend sends mission settings to the FastAPI backend.
+2. FastAPI creates a world from a preset scenario or the live AirSim scene.
+3. Supported AirSim actors are converted into 3D obstacles.
+4. The voxel grid marks obstacle areas and applies safety inflation.
+5. The 3D A* planner calculates a collision-free route.
+6. AirSim executes the route as one continuous path.
+7. The frontend polls the live drone position and updates the map.
+8. The dashboard reports the final destination result.
+
+For AirSim missions, the live scene is treated as static. Dynamic replanning is disabled because the AirSim actors do not move in this project.
+
+## Project Structure
+
+```text
+backend/
+  main.py                 FastAPI application and API endpoints
+
+frontend/
+  src/
+    App.tsx               Main dashboard
+    api.ts                Backend API calls
+    components/
+      MissionMap.tsx      Interactive map and live drone marker
+    types.ts              TypeScript interfaces
+
+src/
+  environment/            World models and voxel grid
+  perception/             OpenCV obstacle mapping
+  planning/               A*, collision checking, and mission pipeline
+  simulation/             Virtual and AirSim backends
+
+tests/                    Backend and planning tests
+cli.py                    Command-line mission and benchmark tools
+requirements.txt          Python dependencies
 ```
-Open `http://127.0.0.1:8000`. Choose a scenario, set the pickup and destination coordinates, and select **Plan route** to inspect the large pan-and-zoom map. The green route, blue pickup marker, amber destination marker, red obstacles, and live drone position remain visible at the full map scale. Select **Run mission** to animate the planned flight and dynamic replanning.
 
-To use Microsoft AirSim:
+## Requirements
 
-1. Start the AirSim Unreal environment and confirm its RPC server is listening on `127.0.0.1:41451`.
-2. Install the optional client in the project environment with `python -m pip install airsim`.
-3. In the browser, select **Microsoft AirSim** as the backend.
-4. The app reads the live supported Blocks actors (`TemplateCube`, `Cone`, `Cylinder`, and `OrangeBall`), current drone position, and scene-derived bounds. It does not mix those actors with preset scenario obstacles.
-5. Review the live map and destination before selecting **Run mission**. AirSim missions use static A* planning only; dynamic replanning is disabled because the live scene actors are treated as static obstacles. Set the **Flight altitude** field in the browser; the planner and flight controller keep the drone at that single altitude and follow one continuous path at up to 2 m/s. The map polls the live drone position, keeps the route and destination visible, and does not stop between individual planned waypoints. Every new mission first returns from its current location to the entered pickup point; it does not reset the AirSim scene to the simulator origin. The live output panel shows route status, mapped object count, distance to the destination, and a clear **Destination reached** result after completion.
+- Windows 10 or 11
+- Python 3.10 or newer
+- Node.js 20 or newer
+- npm
+- Microsoft AirSim only when using live flight
 
-AirSim scene actors are approximations based on their pose and scale; unsupported scene objects are omitted.
+## Installation
 
-For frontend development:
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/JAGADISH-JSK/AI-Drone-Path-Planning.git
+cd AI-Drone-Path-Planning
+```
+
+### 2. Create and activate a Python environment
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Python dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 4. Install frontend dependencies
+
 ```powershell
 cd frontend
 npm install
+cd ..
+```
+
+## Run the Application
+
+### Production-style local run
+
+Build the frontend:
+
+```powershell
+cd frontend
+npm run build
+cd ..
+```
+
+Start FastAPI:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Development run
+
+Start the backend in one terminal:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Start the frontend in a second terminal:
+
+```powershell
+cd frontend
 npm run dev
 ```
-The Vite development server proxies `/api` requests to FastAPI on port `8000`.
 
-### 2. Run CLI Missions & Benchmarks
+Open the URL printed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+The Vite development server forwards `/api` requests to FastAPI on port `8000`.
+
+## Using the Dashboard
+
+1. Select **Virtual 3D** or **Microsoft AirSim**.
+2. Choose a scenario when using the virtual backend.
+3. Enter the pickup X, Y, and Z coordinates.
+4. Enter the destination X and Y coordinates.
+5. Set the **Flight altitude** for AirSim.
+6. Select **Plan route**.
+7. Review the route, obstacles, pickup, and destination on the map.
+8. Select **Run mission**.
+9. Watch the live drone marker and mission output.
+
+The map supports:
+
+- Pan by dragging.
+- Zoom with the `+` and `-` controls.
+- Reset the view with **Reset**.
+- Live route and drone-position updates.
+
+## Microsoft AirSim Setup
+
+### 1. Start the AirSim environment
+
+Start the AirSim Unreal environment and confirm the RPC server is available at:
+
+```text
+127.0.0.1:41451
+```
+
+### 2. Install the AirSim Python client
+
 ```powershell
-# Run full benchmark suite (Static A* vs Dynamic A* + OpenCV) and export plots/CSV
+python -m pip install airsim
+```
+
+### 3. Select AirSim in the dashboard
+
+The application reads:
+
+- The current drone position.
+- Supported actors named `TemplateCube`, `Cone`, `Cylinder`, and `OrangeBall`.
+- Actor positions and approximate sizes.
+- Scene-derived map boundaries.
+
+The dashboard does not combine live AirSim actors with preset scenario obstacles.
+
+### AirSim behavior
+
+- Routes are planned with static 3D A*.
+- Dynamic replanning is disabled.
+- The drone moves along one continuous path.
+- The drone first returns to the entered pickup point.
+- The drone follows the route at a maximum speed of 2 m/s.
+- The selected flight altitude remains constant.
+- Unsupported scene actors are omitted.
+- Actor sizes are approximations based on their scene scale.
+
+## Command-Line Tools
+
+Run the complete benchmark suite:
+
+```powershell
 python cli.py benchmark
+```
 
-# Run a single scenario
+Run one scenario:
+
+```powershell
 python cli.py run --scenario "Pop-Up Surprise"
+```
 
-# Check if Microsoft AirSim Unreal server is available
+Check AirSim availability:
+
+```powershell
 python cli.py check-airsim
 ```
 
-### 3. Run Automated Tests
+## Tests
+
+Run all tests:
+
 ```powershell
 python -m pytest -v
 ```
 
-Build the production frontend after changing React or Tailwind code:
+Run only API tests:
+
+```powershell
+python -m pytest tests/test_api.py -v
+```
+
+Check frontend code:
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check backend availability |
+| `GET` | `/api/scenarios` | Get virtual scenarios |
+| `GET` | `/api/airsim/status` | Check AirSim connection |
+| `GET` | `/api/airsim/scene` | Read the live AirSim scene |
+| `GET` | `/api/airsim/live-state` | Read live mission status |
+| `POST` | `/api/plan` | Calculate a route |
+| `POST` | `/api/missions` | Run a mission |
+
+FastAPI documentation is available while the backend is running:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Troubleshooting
+
+### The dashboard does not load
+
+Confirm that FastAPI is running:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000`.
+
+### AirSim is not detected
+
+Check that:
+
+- The AirSim Unreal environment is running.
+- Port `41451` is open.
+- The `airsim` Python package is installed.
+- The API is running from the project virtual environment.
+
+### The frontend shows an API error
+
+For development, make sure both servers are running:
+
+- FastAPI on port `8000`
+- Vite on port `5173`
+
+For a production-style run, rebuild the frontend before starting FastAPI:
+
 ```powershell
 cd frontend
 npm run build
+cd ..
 ```
+
+### A route cannot be planned
+
+Check that:
+
+- The pickup and destination are inside the map bounds.
+- The destination is not inside an obstacle.
+- The selected flight altitude is between 2 m and 100 m.
+
+## Safety Notice
+
+This project is for simulation and research. AirSim scene mapping uses approximate actor dimensions and is not collision-proof. Always verify the route and environment before operating a real drone.
