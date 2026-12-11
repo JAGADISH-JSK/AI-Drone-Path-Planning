@@ -11,6 +11,158 @@ The application allows a user to:
 - Run a mission and watch the drone move live.
 - See route status, mapped objects, distance to the destination, and mission completion.
 
+## Project Overview
+
+This project demonstrates an autonomous drone navigation pipeline that combines perception, planning, collision checking, and flight execution.
+
+The system is designed to:
+
+- Build a 3D representation of the environment.
+- Detect and map obstacles.
+- Plan a collision-free route from a pickup point to a destination.
+- Execute the route in a virtual environment or Microsoft AirSim.
+- Display the live drone position and mission progress in a browser dashboard.
+
+The project uses a modular architecture so that the planning and perception modules can be reused with different simulation backends.
+
+## Methodology
+
+The navigation workflow follows five connected stages:
+
+### 1. Environment and Scene Acquisition
+
+- The virtual backend generates a built-in 3D environment with static and dynamic obstacles.
+- The AirSim backend reads supported scene actors and the current drone position from Microsoft AirSim.
+- Supported actors include `TemplateCube`, `Cone`, `Cylinder`, and `OrangeBall`.
+- Scene-derived boundaries keep the map aligned with the live environment.
+
+### 2. Obstacle Detection and Mapping
+
+- OpenCV processes RGB and depth data.
+- Obstacles are converted into 3D world coordinates.
+- A voxel occupancy grid records occupied and free space.
+- Safety inflation expands obstacle boundaries to maintain a clearance margin around the drone.
+
+### 3. 3D A* Path Planning
+
+- A 26-connected 3D A* planner searches the voxel grid.
+- The planner considers movement in X, Y, and Z directions.
+- Diagonal corner-cut prevention avoids unsafe routes through adjacent obstacles.
+- Line-of-sight smoothing reduces unnecessary waypoints.
+- The route is subdivided into smaller segments for stable flight execution.
+
+### 4. Collision Checking
+
+- The system checks the active route against occupied voxels.
+- The collision checker evaluates lookahead segments before movement.
+- AirSim flight is restricted to a selected safe altitude.
+- The route is validated before the mission begins.
+
+### 5. Mission Execution and Monitoring
+
+- The virtual backend moves the drone through the planned route.
+- The AirSim backend executes the route with `moveOnPathAsync`.
+- The frontend polls live drone position updates.
+- The dashboard displays the route, obstacles, pickup, destination, and live drone marker.
+- Mission output reports mapped objects, route status, remaining distance, and destination completion.
+
+## System Architecture
+
+```text
++------------------------------+
+| React + TypeScript Dashboard |
+| Tailwind CSS + Vite          |
+|                              |
+| - Scenario selection         |
+| - Pickup and destination     |
+| - Flight altitude            |
+| - Pan and zoom map           |
+| - Live drone telemetry       |
++--------------+---------------+
+               |
+               | HTTP / JSON
+               v
++------------------------------+
+| FastAPI Backend              |
+|                              |
+| - Scenario endpoints         |
+| - Route planning endpoint    |
+| - Mission execution endpoint |
+| - AirSim scene endpoint      |
+| - Live mission status        |
++--------------+---------------+
+               |
+               v
++------------------------------+
+| Navigation and Planning      |
+|                              |
+| - Voxel occupancy grid       |
+| - 3D A* planner              |
+| - Collision checker          |
+| - Mission pipeline           |
++--------------+---------------+
+               |
+       +-------+-------+
+       |               |
+       v               v
++-------------+  +----------------------+
+| Virtual 3D  |  | Microsoft AirSim     |
+| Simulator   |  | Unreal Engine        |
+|             |  |                      |
+| - Kinematics|  | - Scene actors       |
+| - Sensors   |  | - Drone position     |
+| - Obstacles |  | - Continuous flight  |
++-------------+  +----------------------+
+```
+
+## Technology Used
+
+| Component | Technology | Purpose |
+| --- | --- | --- |
+| Frontend framework | React 19 | Interactive dashboard and mission controls |
+| Programming language | TypeScript | Typed frontend development |
+| Styling | Tailwind CSS | Responsive and consistent interface styling |
+| Build tool | Vite | Fast development and production builds |
+| Backend framework | FastAPI | REST API and mission orchestration |
+| Server | Uvicorn | ASGI application server |
+| Planning algorithm | 3D A* | Collision-free route generation |
+| Environment model | NumPy voxel grid | Occupancy and safety-inflated obstacle map |
+| Perception | OpenCV | RGB and depth obstacle processing |
+| Visualization | SVG and React | Pan-and-zoom route and obstacle map |
+| Simulation | Custom virtual backend | Self-contained drone simulation |
+| Live simulation | Microsoft AirSim | Unreal Engine scene and drone control |
+| Testing | Pytest | Backend, planning, and API validation |
+
+## Key Features
+
+- Large, responsive, pan-and-zoom mission map.
+- Clearly visible pickup, destination, planned route, obstacles, and live drone marker.
+- 26-connected 3D A* path planning.
+- Safety-inflated voxel obstacle representation.
+- Static route planning for live AirSim scenes.
+- Continuous AirSim path execution instead of repeated waypoint stops.
+- User-controlled flight altitude.
+- Automatic repositioning to the entered pickup point on every mission.
+- Live mission status and destination completion output.
+- Separate virtual and live AirSim backend modes.
+- Modular Python modules for perception, planning, simulation, and evaluation.
+
+## AirSim Integration
+
+Microsoft AirSim provides the live Unreal Engine environment and vehicle control interface.
+
+The integration:
+
+- Reads the current multirotor position.
+- Maps supported scene objects into 3D obstacles.
+- Converts AirSim NED coordinates into the project's Z-up world coordinates.
+- Uses scene-derived bounds for the dashboard map.
+- Plans a static route through the mapped scene.
+- Sends one continuous `moveOnPathAsync` command.
+- Polls drone position for live dashboard updates.
+
+AirSim scene actors are approximated using their scene pose and scale. Unsupported objects are not included in the map.
+
 ## Technology Stack
 
 | Layer | Technology |
