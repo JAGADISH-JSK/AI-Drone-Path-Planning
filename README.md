@@ -110,7 +110,7 @@ requirements.txt          Python dependencies
 
 - Windows 10 or 11
 - Python 3.10+
-- Node.js 20+
+- Node.js 20.19+
 - npm
 - Microsoft AirSim only for live flight
 
