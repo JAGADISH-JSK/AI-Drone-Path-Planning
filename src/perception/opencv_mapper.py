@@ -59,11 +59,19 @@ class OpenCVObstacleMapper:
         local_dirs = np.stack([np.ones_like(uu), -uu, vv], axis=-1)
         local_dirs /= np.linalg.norm(local_dirs, axis=-1, keepdims=True)
 
-        cy = math.cos(frame.yaw_rad)
-        sy = math.sin(frame.yaw_rad)
-        wx_dir = local_dirs[..., 0] * cy - local_dirs[..., 1] * sy
-        wy_dir = local_dirs[..., 0] * sy + local_dirs[..., 1] * cy
-        wz_dir = local_dirs[..., 2]
+        if frame.rotation_world is not None:
+            world_dirs = local_dirs @ frame.rotation_world.T
+            wx_dir, wy_dir, wz_dir = (
+                world_dirs[..., 0],
+                world_dirs[..., 1],
+                world_dirs[..., 2],
+            )
+        else:
+            cy = math.cos(frame.yaw_rad)
+            sy = math.sin(frame.yaw_rad)
+            wx_dir = local_dirs[..., 0] * cy - local_dirs[..., 1] * sy
+            wy_dir = local_dirs[..., 0] * sy + local_dirs[..., 1] * cy
+            wz_dir = local_dirs[..., 2]
 
         origin = np.asarray(frame.position, dtype=np.float64)
         wx = origin[0] + depth * wx_dir

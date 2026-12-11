@@ -113,6 +113,7 @@ class CameraFrame:
     fov_deg: float
     max_range_m: float
     timestamp: float
+    rotation_world: np.ndarray | None = None
 
 
 @dataclass

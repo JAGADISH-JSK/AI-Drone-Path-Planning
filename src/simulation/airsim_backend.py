@@ -6,7 +6,13 @@ import math
 import socket
 import numpy as np
 
-from src.environment.models import CameraFrame, DroneState, Obstacle3D, WorldSpec
+from src.environment.models import (
+    CameraFrame,
+    DroneState,
+    Obstacle3D,
+    ObstacleShape,
+    WorldSpec,
+)
 
 
 def check_airsim_status(host: str = "127.0.0.1", port: int = 41451, timeout_s: float = 0.6) -> tuple[bool, str]:
@@ -33,8 +39,121 @@ def check_airsim_status(host: str = "127.0.0.1", port: int = 41451, timeout_s: f
         sock.close()
 
 
+def scene_objects_to_obstacles(client) -> list[Obstacle3D]:
+    """Approximate supported Blocks actors as obstacles using their pose and scale."""
+    obstacle_prefixes = (
+        "templatecube",
+        "cone",
+        "cylinder",
+        "orangeball",
+    )
+    obstacles: list[Obstacle3D] = []
+    for name in client.simListSceneObjects(".*"):
+        normalized_name = name.lower()
+        if not normalized_name.startswith(obstacle_prefixes):
+            continue
+
+        pose = client.simGetObjectPose(name)
+        scale = client.simGetObjectScale(name)
+        size = (
+            abs(float(scale.x_val)),
+            abs(float(scale.y_val)),
+            abs(float(scale.z_val)),
+        )
+        if not all(math.isfinite(value) and 0.1 <= value <= 200.0 for value in size):
+            continue
+
+        position = pose.position
+        center = AirSimBackend._ned_to_world(
+            (position.x_val, position.y_val, position.z_val)
+        )
+        if normalized_name.startswith("templatecube"):
+            shape = ObstacleShape.BOX
+        elif normalized_name.startswith("orangeball"):
+            shape = ObstacleShape.SPHERE
+        else:
+            shape = ObstacleShape.CYLINDER
+        obstacles.append(
+            Obstacle3D(
+                obstacle_id=name,
+                center=center,
+                size=size,
+                shape=shape,
+                initially_known=True,
+            )
+        )
+
+    if not obstacles:
+        raise RuntimeError(
+            "AirSim returned no supported Blocks obstacle actors "
+            "(TemplateCube, Cone, Cylinder, or OrangeBall)."
+        )
+    return obstacles
+
+
+def scene_map_bounds(
+    obstacles: list[Obstacle3D],
+    current_position: tuple[float, float, float],
+    margin_m: float = 10.0,
+) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
+    """Create selectable XY bounds around scene obstacles and the current drone."""
+    if not obstacles:
+        raise ValueError("Cannot calculate scene bounds without mapped obstacles.")
+    if not math.isfinite(margin_m) or margin_m <= 0.0:
+        raise ValueError("margin_m must be a finite positive distance.")
+
+    positions = [np.asarray(current_position, dtype=np.float64)]
+    lower_z = [float(current_position[2])]
+    upper_z = [float(current_position[2])]
+    for obstacle in obstacles:
+        center = np.asarray(obstacle.center, dtype=np.float64)
+        half_extents = np.asarray(obstacle.half_extents(), dtype=np.float64)
+        positions.extend((center[:2] - half_extents[:2], center[:2] + half_extents[:2]))
+        lower_z.append(float(center[2] - half_extents[2]))
+        upper_z.append(float(center[2] + half_extents[2]))
+
+    xy_positions = np.asarray([point[:2] for point in positions])
+    lower_xy = np.min(xy_positions, axis=0) - margin_m
+    upper_xy = np.max(xy_positions, axis=0) + margin_m
+    bounds_min = (float(lower_xy[0]), float(lower_xy[1]), 0.0)
+    bounds_max = (
+        float(upper_xy[0]),
+        float(upper_xy[1]),
+        max(12.0, max(upper_z) + 3.0),
+    )
+    return bounds_min, bounds_max
+
+
+def get_airsim_scene_snapshot(
+    host: str = "127.0.0.1",
+) -> tuple[list[Obstacle3D], tuple[float, float, float]]:
+    """Read supported obstacle actors and current drone position from AirSim."""
+    try:
+        import airsim  # type: ignore
+    except ImportError as exc:
+        raise RuntimeError("The AirSim Python client is not installed.") from exc
+
+    client = airsim.MultirotorClient(ip=host)
+    client.confirmConnection()
+    obstacles = scene_objects_to_obstacles(client)
+    state = client.getMultirotorState()
+    position = state.kinematics_estimated.position
+    current_position = AirSimBackend._ned_to_world(
+        (position.x_val, position.y_val, position.z_val)
+    )
+    return obstacles, current_position
+
+
+def get_airsim_scene_obstacles(host: str = "127.0.0.1") -> list[Obstacle3D]:
+    """Read supported static obstacle actors from the connected AirSim scene."""
+    obstacles, _ = get_airsim_scene_snapshot(host)
+    return obstacles
+
+
 class AirSimBackend:
     """Adapter around `airsim.MultirotorClient` using Z-up world coordinates."""
+
+    MAX_FLIGHT_SPEED_MPS = 2.0
 
     def __init__(
         self,
@@ -56,6 +175,7 @@ class AirSimBackend:
         self.world = world
         self.vehicle_name = vehicle_name
         self.camera_name = camera_name
+        self.speed_mps = min(max(world.cruise_speed_mps, 0.1), self.MAX_FLIGHT_SPEED_MPS)
         self.client = airsim.MultirotorClient(ip=host)
         self.client.confirmConnection()
         self._sim_time = 0.0
@@ -77,7 +197,7 @@ class AirSimBackend:
         self.client.takeoffAsync(vehicle_name=self.vehicle_name).join()
         sx, sy, sz = self._world_to_ned(self.world.start)
         self.client.moveToPositionAsync(
-            sx, sy, sz, self.world.cruise_speed_mps, vehicle_name=self.vehicle_name
+            sx, sy, sz, self.speed_mps, vehicle_name=self.vehicle_name
         ).join()
         self._sim_time = 0.0
         self._collided = False
@@ -109,6 +229,9 @@ class AirSimBackend:
         ]
         responses = self.client.simGetImages(requests, vehicle_name=self.vehicle_name)
         scene_resp, depth_resp = responses[0], responses[1]
+        camera_info = self.client.simGetCameraInfo(
+            self.camera_name, vehicle_name=self.vehicle_name
+        )
 
         rgb_1d = np.frombuffer(scene_resp.image_data_uint8, dtype=np.uint8)
         rgb = rgb_1d.reshape(scene_resp.height, scene_resp.width, 3)
@@ -118,27 +241,66 @@ class AirSimBackend:
         ).astype(np.float32)
         depth = np.clip(depth, 0.05, self.world.sensor_range_m)
 
-        state = self.get_drone_state()
+        camera_position = camera_info.pose.position
+        camera_position_world = self._ned_to_world(
+            (
+                camera_position.x_val,
+                camera_position.y_val,
+                camera_position.z_val,
+            )
+        )
+        camera_roll, camera_pitch, camera_yaw = self._airsim.to_eularian_angles(
+            camera_info.pose.orientation
+        )
+        cr, sr = math.cos(camera_roll), math.sin(camera_roll)
+        cp, sp = math.cos(camera_pitch), math.sin(camera_pitch)
+        cy, sy = math.cos(camera_yaw), math.sin(camera_yaw)
+        rotation_ned = np.array(
+            [
+                [cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
+                [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
+                [-sp, cp * sr, cp * cr],
+            ],
+            dtype=np.float64,
+        )
+        ned_to_world = np.diag([1.0, -1.0, -1.0])
+        rotation_world = ned_to_world @ rotation_ned @ ned_to_world
         return CameraFrame(
             rgb=rgb,
             depth=depth,
-            position=state.position,
-            yaw_rad=state.yaw_rad,
-            fov_deg=self.world.sensor_fov_deg,
+            position=camera_position_world,
+            yaw_rad=-float(camera_yaw),
+            fov_deg=float(camera_info.fov),
             max_range_m=self.world.sensor_range_m,
             timestamp=self._sim_time,
+            rotation_world=rotation_world,
         )
 
     def step_towards(self, target: tuple[float, float, float], dt: float) -> DroneState:
-        tx, ty, tz = self._world_to_ned(target)
-        self.client.moveToPositionAsync(
-            tx,
-            ty,
-            tz,
-            self.world.cruise_speed_mps,
-            timeout_sec=max(0.2, dt * 2.0),
-            vehicle_name=self.vehicle_name,
-        ).join()
+        if not math.isfinite(dt) or dt <= 0.0:
+            raise ValueError("dt must be a finite positive duration")
+
+        current_state = self.get_drone_state()
+        current_ned = np.asarray(self._world_to_ned(current_state.position))
+        target_ned = np.asarray(self._world_to_ned(target))
+        delta_ned = target_ned - current_ned
+        distance_m = float(np.linalg.norm(delta_ned))
+        if distance_m > 1e-6:
+            direction_ned = delta_ned / distance_m
+            yaw_deg = math.degrees(math.atan2(direction_ned[1], direction_ned[0]))
+            timeout_s = max(3.0, distance_m / self.speed_mps * 4.0 + 2.0)
+            self.client.moveToPositionAsync(
+                float(target_ned[0]),
+                float(target_ned[1]),
+                float(target_ned[2]),
+                self.speed_mps,
+                timeout_sec=timeout_s,
+                drivetrain=self._airsim.DrivetrainType.ForwardOnly,
+                yaw_mode=self._airsim.YawMode(False, yaw_deg),
+                vehicle_name=self.vehicle_name,
+            ).join()
+        else:
+            self.client.hoverAsync(vehicle_name=self.vehicle_name).join()
         self._sim_time += dt
         return self.get_drone_state()
 

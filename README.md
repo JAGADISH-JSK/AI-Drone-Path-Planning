@@ -28,8 +28,9 @@
 
 ### 1. Run the Interactive Streamlit Dashboard
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
+In the Mission simulator sidebar, choose an obstacle scenario and set the pickup/start position and destination as XYZ coordinates in meters (Z is altitude). On the area map, choose **Pickup / Start** or **Destination** and click any grid cell in the displayed map area. Review the green A* route before clicking **Run mission**. **Dynamic A* + OpenCV** can attempt to replan when the onboard camera detects an obstacle; **Static A* (Baseline)** does not replan. In Microsoft AirSim mode, the map area expands around the current drone and supported Blocks actors (TemplateCube, Cone, Cylinder, and OrangeBall), and the starting point defaults to the current drone position. Their sizes are approximated from actor scale, unsupported scene objects may be missing. AirSim uses the camera's reported pose when projecting depth into the map, follows longer A* waypoint segments with position control at a maximum of 2 m/s, and plans with extra obstacle clearance. Verify the scene map before flight; camera detection and replanning are best-effort rather than collision-proof.
 
 ### 2. Run CLI Missions & Benchmarks
 ```powershell

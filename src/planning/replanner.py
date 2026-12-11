@@ -38,6 +38,7 @@ class MissionResult:
     trajectory: list[tuple[float, float, float]] = field(default_factory=list)
     initial_path: list[tuple[float, float, float]] = field(default_factory=list)
     steps: list[MissionStep] = field(default_factory=list)
+    route_waypoints: list[tuple[float, float, float]] = field(default_factory=list)
     termination_reason: str = ""
 
 
@@ -52,15 +53,20 @@ class NavigationPipeline:
         dt: float = 0.25,
         goal_tolerance_m: float = 1.2,
         waypoint_tolerance_m: float = 0.75,
-        safety_margin_m: float = 0.55,
+        safety_margin_m: float = 1.0,
         capture_visuals: bool = True,
+        include_unknown_static_obstacles: bool = False,
+        waypoint_spacing_m: float = 1.5,
     ) -> None:
+        if not math.isfinite(waypoint_spacing_m) or waypoint_spacing_m <= 0.0:
+            raise ValueError("waypoint_spacing_m must be a finite positive distance")
         self.world = world
         self.backend: SimulationBackend = backend or VirtualDroneBackend(world)
         self.enable_dynamic_replanning = enable_dynamic_replanning
         self.dt = dt
         self.goal_tolerance_m = goal_tolerance_m
         self.waypoint_tolerance_m = waypoint_tolerance_m
+        self.waypoint_spacing_m = waypoint_spacing_m
         self.capture_visuals = capture_visuals
 
         inflation_radius = world.drone_radius + safety_margin_m
@@ -70,15 +76,23 @@ class NavigationPipeline:
             resolution=world.resolution,
             inflation_radius_m=inflation_radius,
         )
-        # Stamp initially known static obstacles into the prior map
-        self.voxel_grid.stamp_obstacles(world.obstacles, t=0.0, include_unknown=False, value=1)
+        # Optionally include static objects visible in the preflight scenario map.
+        mapped_obstacles = [
+            obs
+            for obs in world.obstacles
+            if obs.initially_known
+            or (include_unknown_static_obstacles and not obs.is_dynamic)
+        ]
+        self.voxel_grid.stamp_obstacles(
+            mapped_obstacles, t=0.0, include_unknown=True, value=1
+        )
 
         self.mapper = OpenCVObstacleMapper(
             ground_clearance_m=max(0.45, world.resolution * 0.5),
             critical_dist_m=4.5,
             warning_dist_m=9.0,
         )
-        self.planner = AStar3DPlanner(connectivity=26, heuristic_weight=1.08)
+        self.planner = AStar3DPlanner(connectivity=26, heuristic_weight=1.0)
         self.collision_checker = TrajectoryCollisionChecker(
             lookahead_distance_m=world.sensor_range_m + 2.0
         )
@@ -86,31 +100,51 @@ class NavigationPipeline:
     def run_mission(
         self,
         midflight_injections: list[tuple[float, Obstacle3D]] | None = None,
+        intermediate_waypoints: list[tuple[float, float, float]] | None = None,
     ) -> MissionResult:
-        """Execute full autonomous navigation mission from start to goal."""
-        state = self.backend.reset()
+        """Execute a mission through intermediate stops before reaching the destination."""
         pending_injections = list(midflight_injections or [])
 
-        # Stage 3: Initial A* Path Planning
-        init_plan = self.planner.plan(self.world.start, self.world.goal, self.voxel_grid)
-        if not init_plan.success:
-            return MissionResult(
-                scenario_name=self.world.name,
-                mode_label="Dynamic A* + OpenCV" if self.enable_dynamic_replanning else "Static A* (Baseline)",
-                success=False,
-                reached_goal=False,
-                collision_count=0,
-                total_path_length_m=0.0,
-                straight_line_distance_m=float(
-                    np.linalg.norm(np.asarray(self.world.goal) - np.asarray(self.world.start))
-                ),
-                navigation_time_s=0.0,
-                initial_plan_time_ms=init_plan.planning_time_ms,
-                termination_reason=f"Initial planning failed: {init_plan.message}",
+        route_waypoints = list(intermediate_waypoints or [])
+        route_waypoints.append(self.world.goal)
+        leg_paths: list[list[tuple[float, float, float]]] = []
+        initial_path: list[tuple[float, float, float]] = []
+        initial_plan_time_ms = 0.0
+        route_distance = 0.0
+        leg_start = self.world.start
+        for leg_goal in route_waypoints:
+            route_distance += float(
+                np.linalg.norm(np.asarray(leg_goal) - np.asarray(leg_start))
             )
+            plan = self.planner.plan(
+                leg_start,
+                leg_goal,
+                self.voxel_grid,
+                subdivide_max_step_m=self.waypoint_spacing_m,
+            )
+            initial_plan_time_ms += plan.planning_time_ms
+            if not plan.success:
+                return MissionResult(
+                    scenario_name=self.world.name,
+                    mode_label="Dynamic A* + OpenCV" if self.enable_dynamic_replanning else "Static A* (Baseline)",
+                    success=False,
+                    reached_goal=False,
+                    collision_count=0,
+                    total_path_length_m=0.0,
+                    straight_line_distance_m=route_distance,
+                    navigation_time_s=0.0,
+                    initial_plan_time_ms=initial_plan_time_ms,
+                    route_waypoints=route_waypoints,
+                    termination_reason=f"Initial planning failed: {plan.message}",
+                )
+            leg_path = list(plan.path)
+            leg_paths.append(leg_path)
+            initial_path.extend(leg_path if not initial_path else leg_path[1:])
+            leg_start = leg_goal
 
-        active_path = list(init_plan.path)
-        initial_path = list(init_plan.path)
+        state = self.backend.reset()
+        leg_idx = 0
+        active_path = leg_paths[leg_idx]
         wp_idx = 1 if len(active_path) > 1 else 0
 
         trajectory: list[tuple[float, float, float]] = [state.position]
@@ -140,7 +174,12 @@ class NavigationPipeline:
 
             # Stage 4 & 5: Collision Checking & Dynamic Replanning
             replanned_this_step = False
-            remaining = active_path[wp_idx:] if wp_idx < len(active_path) else [self.world.goal]
+            replan_failure_reason: str | None = None
+            remaining = (
+                active_path[wp_idx:]
+                if wp_idx < len(active_path)
+                else [route_waypoints[leg_idx]]
+            )
             if self.enable_dynamic_replanning:
                 chk = self.collision_checker.check_path(
                     state.position, remaining, self.voxel_grid
@@ -155,7 +194,10 @@ class NavigationPipeline:
                 if chk.is_blocked or critical_ahead:
                     reason = chk.reason if chk.is_blocked else "Critical proximity obstacle detected by OpenCV"
                     replan_res = self.planner.plan(
-                        state.position, self.world.goal, self.voxel_grid
+                        state.position,
+                        route_waypoints[leg_idx],
+                        self.voxel_grid,
+                        subdivide_max_step_m=self.waypoint_spacing_m,
                     )
                     replan_events.append(
                         ReplanEvent(
@@ -176,6 +218,8 @@ class NavigationPipeline:
                         else:
                             wp_idx = 1 if len(active_path) > 1 else 0
                         replanned_this_step = True
+                    else:
+                        replan_failure_reason = replan_res.message
 
             # Select current target waypoint
             while wp_idx < len(active_path) - 1:
@@ -189,7 +233,11 @@ class NavigationPipeline:
                 else:
                     break
 
-            target_wp = active_path[wp_idx] if wp_idx < len(active_path) else self.world.goal
+            target_wp = (
+                active_path[wp_idx]
+                if wp_idx < len(active_path)
+                else route_waypoints[leg_idx]
+            )
 
             # Record step telemetry
             obs_pos = {obs.obstacle_id: pos for obs, pos in self.backend.get_active_obstacles()}
@@ -207,6 +255,12 @@ class NavigationPipeline:
                 )
             )
 
+            if replan_failure_reason is not None:
+                termination_reason = (
+                    f"Stopped safely: dynamic replanning failed: {replan_failure_reason}"
+                )
+                break
+
             # Advance drone simulation
             state = self.backend.step_towards(target_wp, self.dt)
             trajectory.append(state.position)
@@ -216,19 +270,26 @@ class NavigationPipeline:
             if colliding_now and not was_colliding:
                 collision_count += 1
             was_colliding = colliding_now
-
-            dist_goal = float(
-                np.linalg.norm(np.asarray(self.world.goal) - np.asarray(state.position))
-            )
-            if dist_goal <= self.goal_tolerance_m:
-                reached_goal = True
-                termination_reason = "Reached goal destination"
+            if colliding_now:
+                termination_reason = "Collision detected; mission stopped"
                 break
 
+            dist_waypoint = float(
+                np.linalg.norm(
+                    np.asarray(route_waypoints[leg_idx]) - np.asarray(state.position)
+                )
+            )
+            if dist_waypoint <= self.goal_tolerance_m:
+                if leg_idx < len(route_waypoints) - 1:
+                    leg_idx += 1
+                    active_path = leg_paths[leg_idx]
+                    wp_idx = 0
+                else:
+                    reached_goal = True
+                    termination_reason = "Reached all mission waypoints"
+                    break
+
         total_len = compute_path_length(trajectory)
-        straight_dist = float(
-            np.linalg.norm(np.asarray(self.world.goal) - np.asarray(self.world.start))
-        )
         replan_times = [e.replan_time_ms for e in replan_events]
         mean_replan = float(np.mean(replan_times)) if replan_times else 0.0
         max_replan = float(np.max(replan_times)) if replan_times else 0.0
@@ -240,9 +301,9 @@ class NavigationPipeline:
             reached_goal=reached_goal,
             collision_count=collision_count,
             total_path_length_m=total_len,
-            straight_line_distance_m=straight_dist,
+            straight_line_distance_m=route_distance,
             navigation_time_s=state.timestamp,
-            initial_plan_time_ms=init_plan.planning_time_ms,
+            initial_plan_time_ms=initial_plan_time_ms,
             replan_events=replan_events,
             mean_replan_time_ms=mean_replan,
             max_replan_time_ms=max_replan,
@@ -250,5 +311,6 @@ class NavigationPipeline:
             trajectory=trajectory,
             initial_path=initial_path,
             steps=steps,
+            route_waypoints=route_waypoints,
             termination_reason=termination_reason,
         )
