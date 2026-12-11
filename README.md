@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚁 AI Drone Path Planning & Obstacle Avoidance
+#  AI Drone Path Planning & Obstacle Avoidance
 
 **Plan, fly and monitor drone missions from your browser, with 3D A\* on a voxel grid.**
 
