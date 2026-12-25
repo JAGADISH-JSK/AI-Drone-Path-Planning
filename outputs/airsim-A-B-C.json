@@ -1,0 +1,6360 @@
+{
+  "coordinates": "metres, X north, Y west, Z up",
+  "scene": {
+    "name": "AirSim Live Scene",
+    "description": "Live Microsoft AirSim scene mapped from supported Blocks actors.",
+    "bounds_min": [
+      -107.0,
+      -128.5,
+      -4.315439462661743
+    ],
+    "bounds_max": [
+      73.0999984741211,
+      131.5,
+      26.979999542236328
+    ],
+    "resolution": 1.0,
+    "start": [
+      52.911766052246094,
+      35.07967758178711,
+      3.4844915866851807
+    ],
+    "goal": [
+      52.911766052246094,
+      35.07967758178711,
+      3.4844915866851807
+    ],
+    "obstacles": [
+      {
+        "id": "Cone_5",
+        "center": [
+          34.5,
+          34.39999771118164,
+          1.6799999475479126
+        ],
+        "size": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder2",
+        "center": [
+          -46.79999923706055,
+          94.0,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder3",
+        "center": [
+          -43.70000076293945,
+          95.0,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder4",
+        "center": [
+          -37.0,
+          95.0,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder5",
+        "center": [
+          -39.599998474121094,
+          92.0,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder6",
+        "center": [
+          -41.89999771118164,
+          97.0999984741211,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder7",
+        "center": [
+          -42.39999771118164,
+          89.79999542236328,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder8",
+        "center": [
+          -40.0,
+          99.29999542236328,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "Cylinder_2",
+        "center": [
+          -45.5,
+          87.79999542236328,
+          0.47999998927116394
+        ],
+        "size": [
+          1.0,
+          1.0,
+          3.0
+        ],
+        "shape": "cylinder",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "OrangeBall",
+        "center": [
+          34.25,
+          -33.099998474121094,
+          3.684560537338257
+        ],
+        "size": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "shape": "sphere",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_48",
+        "center": [
+          58.099998474121094,
+          16.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_10",
+        "center": [
+          -31.899999618530273,
+          26.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_100",
+        "center": [
+          -21.899999618530273,
+          -23.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_101",
+        "center": [
+          -31.899999618530273,
+          -33.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_102",
+        "center": [
+          -31.899999618530273,
+          -23.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_103",
+        "center": [
+          48.099998474121094,
+          6.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_104",
+        "center": [
+          48.099998474121094,
+          16.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_105",
+        "center": [
+          48.099998474121094,
+          -13.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_106",
+        "center": [
+          48.099998474121094,
+          -13.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_108",
+        "center": [
+          48.099998474121094,
+          -3.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_109",
+        "center": [
+          18.100000381469727,
+          56.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_110",
+        "center": [
+          18.100000381469727,
+          56.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_111",
+        "center": [
+          18.100000381469727,
+          66.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_112",
+        "center": [
+          18.100000381469727,
+          66.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_113",
+        "center": [
+          18.100000381469727,
+          66.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_114",
+        "center": [
+          18.100000381469727,
+          66.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_115",
+        "center": [
+          58.099998474121094,
+          6.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_116",
+        "center": [
+          58.099998474121094,
+          16.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_117",
+        "center": [
+          58.099998474121094,
+          -13.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_119",
+        "center": [
+          18.100000381469727,
+          -63.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_120",
+        "center": [
+          18.100000381469727,
+          -63.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_121",
+        "center": [
+          18.100000381469727,
+          -63.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_122",
+        "center": [
+          18.100000381469727,
+          -63.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_123",
+        "center": [
+          28.099998474121094,
+          -53.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_124",
+        "center": [
+          38.099998474121094,
+          16.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_125",
+        "center": [
+          48.099998474121094,
+          16.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_126",
+        "center": [
+          58.099998474121094,
+          6.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_128",
+        "center": [
+          58.099998474121094,
+          -3.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_129",
+        "center": [
+          28.099998474121094,
+          -63.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_13",
+        "center": [
+          -21.899999618530273,
+          36.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_130",
+        "center": [
+          28.099998474121094,
+          -63.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_131",
+        "center": [
+          28.099998474121094,
+          56.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_132",
+        "center": [
+          28.099998474121094,
+          56.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_133",
+        "center": [
+          58.099998474121094,
+          -13.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_134",
+        "center": [
+          28.099998474121094,
+          56.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_135",
+        "center": [
+          28.099998474121094,
+          66.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_136",
+        "center": [
+          28.099998474121094,
+          66.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_137",
+        "center": [
+          28.099998474121094,
+          66.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_138",
+        "center": [
+          48.099998474121094,
+          -3.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_139",
+        "center": [
+          58.099998474121094,
+          -13.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_140",
+        "center": [
+          18.100000381469727,
+          66.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_141",
+        "center": [
+          18.100000381469727,
+          -63.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_142",
+        "center": [
+          -71.9000015258789,
+          -53.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_143",
+        "center": [
+          -71.9000015258789,
+          -53.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_144",
+        "center": [
+          28.099998474121094,
+          -53.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_145",
+        "center": [
+          28.099998474121094,
+          56.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_146",
+        "center": [
+          -71.9000015258789,
+          -53.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_147",
+        "center": [
+          28.099998474121094,
+          6.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_148",
+        "center": [
+          28.099998474121094,
+          16.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_149",
+        "center": [
+          28.099998474121094,
+          -13.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_150",
+        "center": [
+          28.099998474121094,
+          -3.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_151",
+        "center": [
+          -71.9000015258789,
+          56.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_152",
+        "center": [
+          -71.9000015258789,
+          56.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_153",
+        "center": [
+          48.099998474121094,
+          16.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_154",
+        "center": [
+          -71.9000015258789,
+          -53.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_155",
+        "center": [
+          58.099998474121094,
+          6.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_156",
+        "center": [
+          58.099998474121094,
+          16.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_157",
+        "center": [
+          58.099998474121094,
+          -13.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_158",
+        "center": [
+          58.099998474121094,
+          -3.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_159",
+        "center": [
+          58.099998474121094,
+          116.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_160",
+        "center": [
+          58.099998474121094,
+          116.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_173",
+        "center": [
+          48.099998474121094,
+          -113.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_174",
+        "center": [
+          48.099998474121094,
+          -113.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_175",
+        "center": [
+          48.099998474121094,
+          -103.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_176",
+        "center": [
+          48.099998474121094,
+          -103.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_185",
+        "center": [
+          -92.0,
+          -113.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_186",
+        "center": [
+          -91.9000015258789,
+          -113.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_187",
+        "center": [
+          -91.9000015258789,
+          -103.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_196",
+        "center": [
+          -91.9000015258789,
+          106.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_197",
+        "center": [
+          -91.9000015258789,
+          116.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_198",
+        "center": [
+          -91.9000015258789,
+          116.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_199",
+        "center": [
+          -81.9000015258789,
+          106.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_200",
+        "center": [
+          -81.9000015258789,
+          106.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_209",
+        "center": [
+          48.099998474121094,
+          106.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_210",
+        "center": [
+          48.099998474121094,
+          116.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_211",
+        "center": [
+          58.099998474121094,
+          106.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_212",
+        "center": [
+          58.099998474121094,
+          116.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_217",
+        "center": [
+          18.100000381469727,
+          56.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_218",
+        "center": [
+          18.100000381469727,
+          56.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_231",
+        "center": [
+          18.100000381469727,
+          -53.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_232",
+        "center": [
+          18.100000381469727,
+          -53.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_233",
+        "center": [
+          18.100000381469727,
+          -53.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_234",
+        "center": [
+          18.100000381469727,
+          -53.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_243",
+        "center": [
+          28.099998474121094,
+          -53.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_244",
+        "center": [
+          28.099998474121094,
+          -53.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_245",
+        "center": [
+          28.099998474121094,
+          -53.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_246",
+        "center": [
+          28.099998474121094,
+          -63.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_247",
+        "center": [
+          28.099998474121094,
+          -63.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_256",
+        "center": [
+          28.099998474121094,
+          56.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_257",
+        "center": [
+          28.099998474121094,
+          66.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_26",
+        "center": [
+          28.099998474121094,
+          -13.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_266",
+        "center": [
+          18.100000381469727,
+          56.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_267",
+        "center": [
+          18.100000381469727,
+          -53.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_268",
+        "center": [
+          28.099998474121094,
+          -63.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_269",
+        "center": [
+          28.099998474121094,
+          66.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_282",
+        "center": [
+          38.099998474121094,
+          16.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_283",
+        "center": [
+          38.099998474121094,
+          -13.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_284",
+        "center": [
+          48.099998474121094,
+          -13.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_31",
+        "center": [
+          38.099998474121094,
+          16.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_4",
+        "center": [
+          -31.899999618530273,
+          -23.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_45",
+        "center": [
+          58.099998474121094,
+          -13.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_47",
+        "center": [
+          58.099998474121094,
+          -3.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_48",
+        "center": [
+          -21.899999618530273,
+          26.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_49",
+        "center": [
+          -21.899999618530273,
+          26.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_50",
+        "center": [
+          48.099998474121094,
+          -13.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_51",
+        "center": [
+          48.099998474121094,
+          -3.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_52",
+        "center": [
+          -21.899999618530273,
+          36.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_53",
+        "center": [
+          58.099998474121094,
+          -3.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_54",
+        "center": [
+          48.099998474121094,
+          -13.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_55",
+        "center": [
+          -31.899999618530273,
+          36.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_56",
+        "center": [
+          -31.899999618530273,
+          36.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_57",
+        "center": [
+          58.099998474121094,
+          -3.5,
+          21.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_6",
+        "center": [
+          -31.899999618530273,
+          26.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_60",
+        "center": [
+          -71.9000015258789,
+          -53.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_61",
+        "center": [
+          -21.899999618530273,
+          -23.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_62",
+        "center": [
+          -21.899999618530273,
+          -23.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_63",
+        "center": [
+          -71.9000015258789,
+          56.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_64",
+        "center": [
+          -71.9000015258789,
+          56.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_65",
+        "center": [
+          -21.899999618530273,
+          -33.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_66",
+        "center": [
+          -21.899999618530273,
+          -33.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_67",
+        "center": [
+          58.099998474121094,
+          106.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_68",
+        "center": [
+          58.099998474121094,
+          106.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_69",
+        "center": [
+          -31.899999618530273,
+          36.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_7",
+        "center": [
+          -31.899999618530273,
+          -23.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_70",
+        "center": [
+          -31.899999618530273,
+          36.5,
+          16.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_71",
+        "center": [
+          48.099998474121094,
+          106.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_72",
+        "center": [
+          48.099998474121094,
+          106.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_73",
+        "center": [
+          48.099998474121094,
+          116.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_74",
+        "center": [
+          48.099998474121094,
+          116.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_75",
+        "center": [
+          28.099998474121094,
+          6.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_76",
+        "center": [
+          28.099998474121094,
+          6.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_77",
+        "center": [
+          28.099998474121094,
+          16.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_78",
+        "center": [
+          28.099998474121094,
+          16.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_79",
+        "center": [
+          58.099998474121094,
+          -113.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_8",
+        "center": [
+          -31.899999618530273,
+          -33.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_80",
+        "center": [
+          58.099998474121094,
+          -113.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_81",
+        "center": [
+          58.099998474121094,
+          -103.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_82",
+        "center": [
+          58.099998474121094,
+          -103.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_83",
+        "center": [
+          28.099998474121094,
+          -13.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_84",
+        "center": [
+          28.099998474121094,
+          -3.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_85",
+        "center": [
+          28.099998474121094,
+          -3.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_86",
+        "center": [
+          -92.0,
+          -103.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_87",
+        "center": [
+          -81.9000015258789,
+          -113.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_88",
+        "center": [
+          -81.9000015258789,
+          -113.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_89",
+        "center": [
+          -82.0,
+          -103.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_9",
+        "center": [
+          -31.899999618530273,
+          -33.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_90",
+        "center": [
+          -81.9000015258789,
+          -103.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_91",
+        "center": [
+          -91.9000015258789,
+          106.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_92",
+        "center": [
+          38.099998474121094,
+          6.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_93",
+        "center": [
+          38.099998474121094,
+          -13.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_94",
+        "center": [
+          38.099998474121094,
+          -13.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_96",
+        "center": [
+          38.099998474121094,
+          -3.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_97",
+        "center": [
+          -81.9000015258789,
+          116.5,
+          6.480000019073486
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_98",
+        "center": [
+          -81.9000015258789,
+          116.5,
+          1.4800000190734863
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      },
+      {
+        "id": "TemplateCube_Rounded_99",
+        "center": [
+          -21.899999618530273,
+          -33.5,
+          11.479999542236328
+        ],
+        "size": [
+          10.0,
+          10.0,
+          5.0
+        ],
+        "shape": "box",
+        "is_dynamic": false,
+        "initially_known": true,
+        "color": "#ef4444"
+      }
+    ],
+    "current_position": [
+      52.911766052246094,
+      35.07967758178711,
+      3.4844915866851807
+    ]
+  },
+  "flight": {
+    "id": "299197e665ee4ff3881d634bc6a8633f",
+    "status": "complete",
+    "start": [
+      53.0,
+      -33.0,
+      3.0
+    ],
+    "goal": [
+      53.0,
+      35.0,
+      3.0
+    ],
+    "position": [
+      52.84540557861328,
+      35.147403717041016,
+      3.4979708194732666
+    ],
+    "message": "Reached all mission waypoints",
+    "route_planned": true,
+    "objects_detected": 165,
+    "destination_reached": true,
+    "distance_to_goal_m": 0.5418507432571066,
+    "path": [
+      [
+        12.0,
+        -33.0,
+        3.0
+      ],
+      [
+        14.5,
+        -34.142857142857146,
+        3.0
+      ],
+      [
+        17.0,
+        -35.285714285714285,
+        3.0
+      ],
+      [
+        19.5,
+        -36.42857142857143,
+        3.0
+      ],
+      [
+        22.0,
+        -37.57142857142857,
+        3.0
+      ],
+      [
+        24.5,
+        -38.714285714285715,
+        3.0
+      ],
+      [
+        27.0,
+        -39.857142857142854,
+        3.0
+      ],
+      [
+        29.5,
+        -41.0,
+        3.0
+      ],
+      [
+        32.0,
+        -41.0,
+        3.0
+      ],
+      [
+        34.5,
+        -41.0,
+        3.0
+      ],
+      [
+        37.0,
+        -41.0,
+        3.0
+      ],
+      [
+        39.5,
+        -41.0,
+        3.0
+      ],
+      [
+        41.75,
+        -39.666666666666664,
+        3.0
+      ],
+      [
+        44.0,
+        -38.333333333333336,
+        3.0
+      ],
+      [
+        46.25,
+        -37.0,
+        3.0
+      ],
+      [
+        48.5,
+        -35.666666666666664,
+        3.0
+      ],
+      [
+        50.75,
+        -34.333333333333336,
+        3.0
+      ],
+      [
+        53.0,
+        -33.0,
+        3.0
+      ],
+      [
+        53.10289001464844,
+        -32.93264389038086,
+        3.0
+      ],
+      [
+        55.01676286969866,
+        -30.94226619175502,
+        3.0
+      ],
+      [
+        56.93063572474888,
+        -28.951888493129186,
+        3.0
+      ],
+      [
+        58.844508579799104,
+        -26.961510794503347,
+        3.0
+      ],
+      [
+        60.758381434849326,
+        -24.971133095877512,
+        3.0
+      ],
+      [
+        62.672254289899556,
+        -22.980755397251674,
+        3.0
+      ],
+      [
+        64.58612714494977,
+        -20.99037769862584,
+        3.0
+      ],
+      [
+        66.5,
+        -19.0,
+        3.0
+      ],
+      [
+        66.5,
+        -16.071428571428573,
+        3.0
+      ],
+      [
+        66.5,
+        -13.142857142857142,
+        3.0
+      ],
+      [
+        66.5,
+        -10.214285714285715,
+        3.0
+      ],
+      [
+        66.5,
+        -7.2857142857142865,
+        3.0
+      ],
+      [
+        66.5,
+        -4.357142857142858,
+        3.0
+      ],
+      [
+        66.5,
+        -1.4285714285714306,
+        3.0
+      ],
+      [
+        66.5,
+        1.5,
+        3.0
+      ],
+      [
+        66.5,
+        4.428571428571427,
+        3.0
+      ],
+      [
+        66.5,
+        7.357142857142858,
+        3.0
+      ],
+      [
+        66.5,
+        10.285714285714285,
+        3.0
+      ],
+      [
+        66.5,
+        13.214285714285715,
+        3.0
+      ],
+      [
+        66.5,
+        16.14285714285714,
+        3.0
+      ],
+      [
+        66.5,
+        19.07142857142857,
+        3.0
+      ],
+      [
+        66.5,
+        22.0,
+        3.0
+      ],
+      [
+        64.57142857142857,
+        23.857142857142858,
+        3.0
+      ],
+      [
+        62.642857142857146,
+        25.714285714285715,
+        3.0
+      ],
+      [
+        60.714285714285715,
+        27.57142857142857,
+        3.0
+      ],
+      [
+        58.785714285714285,
+        29.428571428571427,
+        3.0
+      ],
+      [
+        56.85714285714286,
+        31.285714285714285,
+        3.0
+      ],
+      [
+        54.92857142857143,
+        33.14285714285714,
+        3.0
+      ],
+      [
+        53.0,
+        35.0,
+        3.0
+      ]
+    ],
+    "prior_starts": [
+      [
+        12.0,
+        -33.0,
+        3.0
+      ]
+    ],
+    "leg_indices": [
+      0,
+      194
+    ],
+    "trajectory": [
+      [
+        11.99977970123291,
+        -33.00069046020508,
+        3.0383102893829346
+      ],
+      [
+        11.99977970123291,
+        -33.00069046020508,
+        3.038196086883545
+      ],
+      [
+        12.001594543457031,
+        -33.00153350830078,
+        3.0251288414001465
+      ],
+      [
+        12.020087242126465,
+        -33.01016616821289,
+        3.0217654705047607
+      ],
+      [
+        12.067357063293457,
+        -33.0320930480957,
+        3.0525174140930176
+      ],
+      [
+        12.13848876953125,
+        -33.064903259277344,
+        3.086505651473999
+      ],
+      [
+        12.234017372131348,
+        -33.108795166015625,
+        3.115271806716919
+      ],
+      [
+        12.3499116897583,
+        -33.16189193725586,
+        3.13716983795166
+      ],
+      [
+        12.480159759521484,
+        -33.221473693847656,
+        3.152888059616089
+      ],
+      [
+        12.628607749938965,
+        -33.28933334350586,
+        3.164480686187744
+      ],
+      [
+        12.785961151123047,
+        -33.36121368408203,
+        3.1725218296051025
+      ],
+      [
+        12.957865715026855,
+        -33.43973159790039,
+        3.1783299446105957
+      ],
+      [
+        13.138827323913574,
+        -33.522369384765625,
+        3.1823809146881104
+      ],
+      [
+        13.322754859924316,
+        -33.60634994506836,
+        3.1851351261138916
+      ],
+      [
+        13.512670516967773,
+        -33.69306182861328,
+        3.1870548725128174
+      ],
+      [
+        13.71237850189209,
+        -33.78422546386719,
+        3.188400983810425
+      ],
+      [
+        13.91641902923584,
+        -33.877357482910156,
+        3.1892988681793213
+      ],
+      [
+        14.114089012145996,
+        -33.967559814453125,
+        3.189854383468628
+      ],
+      [
+        14.324556350708008,
+        -34.0635986328125,
+        3.1902096271514893
+      ],
+      [
+        14.537504196166992,
+        -34.1607551574707,
+        3.190394878387451
+      ],
+      [
+        14.757644653320312,
+        -34.26119613647461,
+        3.1904547214508057
+      ],
+      [
+        14.969198226928711,
+        -34.357723236083984,
+        3.1904218196868896
+      ],
+      [
+        15.187294006347656,
+        -34.457252502441406,
+        3.190319299697876
+      ],
+      [
+        15.406545639038086,
+        -34.55732727050781,
+        3.1901636123657227
+      ],
+      [
+        15.621503829956055,
+        -34.655452728271484,
+        3.189972162246704
+      ],
+      [
+        15.842486381530762,
+        -34.7563591003418,
+        3.189744234085083
+      ],
+      [
+        16.064125061035156,
+        -34.85757827758789,
+        3.1894915103912354
+      ],
+      [
+        16.281015396118164,
+        -34.9566535949707,
+        3.1892247200012207
+      ],
+      [
+        16.503639221191406,
+        -35.058353424072266,
+        3.1889359951019287
+      ],
+      [
+        16.721324920654297,
+        -35.15781784057617,
+        3.1886401176452637
+      ],
+      [
+        16.939308166503906,
+        -35.2574462890625,
+        3.1883342266082764
+      ],
+      [
+        17.16286277770996,
+        -35.35964584350586,
+        3.1880125999450684
+      ],
+      [
+        17.381298065185547,
+        -35.45950698852539,
+        3.187690019607544
+      ],
+      [
+        17.605239868164062,
+        -35.561885833740234,
+        3.1873533725738525
+      ],
+      [
+        17.82933807373047,
+        -35.664371490478516,
+        3.1870129108428955
+      ],
+      [
+        18.04287338256836,
+        -35.762027740478516,
+        3.1866824626922607
+      ],
+      [
+        18.267196655273438,
+        -35.864566802978516,
+        3.1863319873809814
+      ],
+      [
+        18.48626136779785,
+        -35.964805603027344,
+        3.1859898567199707
+      ],
+      [
+        18.710739135742188,
+        -36.0675048828125,
+        3.1856324672698975
+      ],
+      [
+        18.935283660888672,
+        -36.170204162597656,
+        3.185271978378296
+      ],
+      [
+        19.159893035888672,
+        -36.27290344238281,
+        3.1849114894866943
+      ],
+      [
+        19.379175186157227,
+        -36.3731575012207,
+        3.1845595836639404
+      ],
+      [
+        19.603879928588867,
+        -36.47585678100586,
+        3.184199094772339
+      ],
+      [
+        19.828584671020508,
+        -36.57860565185547,
+        3.1838369369506836
+      ],
+      [
+        20.053348541259766,
+        -36.68146514892578,
+        3.1834664344787598
+      ],
+      [
+        20.278133392333984,
+        -36.784324645996094,
+        3.183095932006836
+      ],
+      [
+        20.502918243408203,
+        -36.887184143066406,
+        3.182725429534912
+      ],
+      [
+        20.733089447021484,
+        -36.99249267578125,
+        3.1823461055755615
+      ],
+      [
+        20.952600479125977,
+        -37.09290313720703,
+        3.1819844245910645
+      ],
+      [
+        21.177465438842773,
+        -37.195762634277344,
+        3.1816139221191406
+      ],
+      [
+        21.396976470947266,
+        -37.296173095703125,
+        3.1812522411346436
+      ],
+      [
+        21.621841430664062,
+        -37.39903259277344,
+        3.1808817386627197
+      ],
+      [
+        21.846773147583008,
+        -37.50189208984375,
+        3.180511236190796
+      ],
+      [
+        22.066362380981445,
+        -37.60230255126953,
+        3.180149555206299
+      ],
+      [
+        22.285951614379883,
+        -37.70271301269531,
+        3.1797878742218018
+      ],
+      [
+        22.510896682739258,
+        -37.805572509765625,
+        3.179417371749878
+      ],
+      [
+        22.735841751098633,
+        -37.90843200683594,
+        3.179046869277954
+      ],
+      [
+        22.95543098449707,
+        -38.00884246826172,
+        3.178685188293457
+      ],
+      [
+        23.180410385131836,
+        -38.11170196533203,
+        3.178314685821533
+      ],
+      [
+        23.41615104675293,
+        -38.219459533691406,
+        3.177926540374756
+      ],
+      [
+        23.641176223754883,
+        -38.32231903076172,
+        3.177556037902832
+      ],
+      [
+        23.860843658447266,
+        -38.4227294921875,
+        3.177194356918335
+      ],
+      [
+        24.08586883544922,
+        -38.52558898925781,
+        3.176823854446411
+      ],
+      [
+        24.310894012451172,
+        -38.628448486328125,
+        3.1764533519744873
+      ],
+      [
+        24.535919189453125,
+        -38.73130798339844,
+        3.1760828495025635
+      ],
+      [
+        24.755586624145508,
+        -38.83171844482422,
+        3.1757211685180664
+      ],
+      [
+        24.98061180114746,
+        -38.93457794189453,
+        3.1753506660461426
+      ],
+      [
+        25.200279235839844,
+        -39.03498840332031,
+        3.1749889850616455
+      ],
+      [
+        25.420024871826172,
+        -39.135398864746094,
+        3.1746273040771484
+      ],
+      [
+        25.645130157470703,
+        -39.238258361816406,
+        3.1742568016052246
+      ],
+      [
+        25.870235443115234,
+        -39.34111785888672,
+        3.173886299133301
+      ],
+      [
+        26.095340728759766,
+        -39.44397735595703,
+        3.173515796661377
+      ],
+      [
+        26.315086364746094,
+        -39.54438781738281,
+        3.17315411567688
+      ],
+      [
+        26.545551300048828,
+        -39.649696350097656,
+        3.1727747917175293
+      ],
+      [
+        26.759937286376953,
+        -39.747657775878906,
+        3.172421932220459
+      ],
+      [
+        26.985042572021484,
+        -39.85051727294922,
+        3.172051429748535
+      ],
+      [
+        27.21550750732422,
+        -39.95582580566406,
+        3.1716721057891846
+      ],
+      [
+        27.44061279296875,
+        -40.058685302734375,
+        3.1713016033172607
+      ],
+      [
+        27.66571807861328,
+        -40.16154479980469,
+        3.170931100845337
+      ],
+      [
+        27.890823364257812,
+        -40.264404296875,
+        3.170560598373413
+      ],
+      [
+        28.115928649902344,
+        -40.36726379394531,
+        3.1701900959014893
+      ],
+      [
+        28.341053009033203,
+        -40.470123291015625,
+        3.1698195934295654
+      ],
+      [
+        28.56102752685547,
+        -40.5700798034668,
+        3.169524669647217
+      ],
+      [
+        28.792476654052734,
+        -40.673072814941406,
+        3.169588565826416
+      ],
+      [
+        29.01442527770996,
+        -40.76778030395508,
+        3.1703670024871826
+      ],
+      [
+        29.24354362487793,
+        -40.85942077636719,
+        3.1721394062042236
+      ],
+      [
+        29.469186782836914,
+        -40.94210433959961,
+        3.174881935119629
+      ],
+      [
+        29.702457427978516,
+        -41.01849365234375,
+        3.178601026535034
+      ],
+      [
+        29.937808990478516,
+        -41.0854606628418,
+        3.1829848289489746
+      ],
+      [
+        30.175037384033203,
+        -41.14234924316406,
+        3.187730312347412
+      ],
+      [
+        30.41386604309082,
+        -41.188865661621094,
+        3.1925153732299805
+      ],
+      [
+        30.653976440429688,
+        -41.22502899169922,
+        3.1970603466033936
+      ],
+      [
+        30.889301300048828,
+        -41.25062561035156,
+        3.201064348220825
+      ],
+      [
+        31.14256477355957,
+        -41.26798629760742,
+        3.2047226428985596
+      ],
+      [
+        31.384769439697266,
+        -41.27552032470703,
+        3.2075202465057373
+      ],
+      [
+        31.621475219726562,
+        -41.27519226074219,
+        3.209585666656494
+      ],
+      [
+        31.864099502563477,
+        -41.26793670654297,
+        3.211056709289551
+      ],
+      [
+        32.10682678222656,
+        -41.25465393066406,
+        3.2119531631469727
+      ],
+      [
+        32.3496208190918,
+        -41.236412048339844,
+        3.2123754024505615
+      ],
+      [
+        32.59251022338867,
+        -41.2142448425293,
+        3.212435722351074
+      ],
+      [
+        32.83553695678711,
+        -41.18916320800781,
+        3.2122442722320557
+      ],
+      [
+        33.0787239074707,
+        -41.162139892578125,
+        3.211902618408203
+      ],
+      [
+        33.327945709228516,
+        -41.13343048095703,
+        3.2114875316619873
+      ],
+      [
+        33.57162857055664,
+        -41.10519790649414,
+        3.2110848426818848
+      ],
+      [
+        33.81560134887695,
+        -41.077537536621094,
+        3.2107315063476562
+      ],
+      [
+        34.05406188964844,
+        -41.05170440673828,
+        3.2104599475860596
+      ],
+      [
+        34.29864501953125,
+        -41.0269660949707,
+        3.21026611328125
+      ],
+      [
+        34.53770446777344,
+        -41.004905700683594,
+        3.210153579711914
+      ],
+      [
+        34.777034759521484,
+        -40.9852409362793,
+        3.210103988647461
+      ],
+      [
+        35.02243423461914,
+        -40.967796325683594,
+        3.210096836090088
+      ],
+      [
+        35.26806640625,
+        -40.953216552734375,
+        3.210110664367676
+      ],
+      [
+        35.513877868652344,
+        -40.94154739379883,
+        3.210120916366577
+      ],
+      [
+        35.75395584106445,
+        -40.93292999267578,
+        3.2101097106933594
+      ],
+      [
+        35.99419021606445,
+        -40.92695617675781,
+        3.2100625038146973
+      ],
+      [
+        36.23445129394531,
+        -40.92346954345703,
+        3.2099697589874268
+      ],
+      [
+        36.48070526123047,
+        -40.922264099121094,
+        3.209822416305542
+      ],
+      [
+        36.72109603881836,
+        -40.923179626464844,
+        3.209627628326416
+      ],
+      [
+        36.96148681640625,
+        -40.92588424682617,
+        3.2093851566314697
+      ],
+      [
+        37.2077751159668,
+        -40.93023681640625,
+        3.209094524383545
+      ],
+      [
+        37.45418930053711,
+        -40.93589782714844,
+        3.2087690830230713
+      ],
+      [
+        37.70060348510742,
+        -40.942562103271484,
+        3.2084178924560547
+      ],
+      [
+        37.9411506652832,
+        -40.94976043701172,
+        3.208059072494507
+      ],
+      [
+        38.187564849853516,
+        -40.957557678222656,
+        3.207681179046631
+      ],
+      [
+        38.4281120300293,
+        -40.964935302734375,
+        3.2073729038238525
+      ],
+      [
+        38.66865921020508,
+        -40.970333099365234,
+        3.2075650691986084
+      ],
+      [
+        38.91480255126953,
+        -40.971378326416016,
+        3.2089340686798096
+      ],
+      [
+        39.154361724853516,
+        -40.96559524536133,
+        3.211890459060669
+      ],
+      [
+        39.39836502075195,
+        -40.950523376464844,
+        3.2167208194732666
+      ],
+      [
+        39.640193939208984,
+        -40.924442291259766,
+        3.22318959236145
+      ],
+      [
+        39.87339782714844,
+        -40.88720703125,
+        3.2306466102600098
+      ],
+      [
+        40.108612060546875,
+        -40.83639144897461,
+        3.238901138305664
+      ],
+      [
+        40.334041595458984,
+        -40.77427673339844,
+        3.247053861618042
+      ],
+      [
+        40.56019592285156,
+        -40.698081970214844,
+        3.2550363540649414
+      ],
+      [
+        40.776023864746094,
+        -40.611968994140625,
+        3.2621214389801025
+      ],
+      [
+        40.99702072143555,
+        -40.510032653808594,
+        3.26853346824646
+      ],
+      [
+        41.20767593383789,
+        -40.399967193603516,
+        3.273650646209717
+      ],
+      [
+        41.41346740722656,
+        -40.28063201904297,
+        3.2776124477386475
+      ],
+      [
+        41.61007308959961,
+        -40.156280517578125,
+        3.280425786972046
+      ],
+      [
+        41.81227111816406,
+        -40.01873779296875,
+        3.28238844871521
+      ],
+      [
+        42.006439208984375,
+        -39.878501892089844,
+        3.2834866046905518
+      ],
+      [
+        42.197998046875,
+        -39.733604431152344,
+        3.2839558124542236
+      ],
+      [
+        42.38764953613281,
+        -39.58510971069336,
+        3.2839748859405518
+      ],
+      [
+        42.576080322265625,
+        -39.43407440185547,
+        3.2837088108062744
+      ],
+      [
+        42.75946807861328,
+        -39.28510665893555,
+        3.2833123207092285
+      ],
+      [
+        42.95633316040039,
+        -39.1245231628418,
+        3.28285813331604
+      ],
+      [
+        43.14037322998047,
+        -38.97499084472656,
+        3.2824931144714355
+      ],
+      [
+        43.32994842529297,
+        -38.822635650634766,
+        3.282228469848633
+      ],
+      [
+        43.52096176147461,
+        -38.67173385620117,
+        3.282097578048706
+      ],
+      [
+        43.713722229003906,
+        -38.5228157043457,
+        3.282099485397339
+      ],
+      [
+        43.90376663208008,
+        -38.379737854003906,
+        3.2822108268737793
+      ],
+      [
+        44.10050582885742,
+        -38.2358283996582,
+        3.2824058532714844
+      ],
+      [
+        44.29462814331055,
+        -38.09814453125,
+        3.2826411724090576
+      ],
+      [
+        44.49559783935547,
+        -37.96006774902344,
+        3.2828896045684814
+      ],
+      [
+        44.69379425048828,
+        -37.82820129394531,
+        3.2831079959869385
+      ],
+      [
+        44.89879608154297,
+        -37.69605255126953,
+        3.2832796573638916
+      ],
+      [
+        45.10565185546875,
+        -37.566741943359375,
+        3.283379554748535
+      ],
+      [
+        45.314205169677734,
+        -37.440086364746094,
+        3.2833967208862305
+      ],
+      [
+        45.51926040649414,
+        -37.318763732910156,
+        3.2833313941955566
+      ],
+      [
+        45.73063659667969,
+        -37.19658279418945,
+        3.283184289932251
+      ],
+      [
+        45.94314193725586,
+        -37.07623291015625,
+        3.2829644680023193
+      ],
+      [
+        46.15658950805664,
+        -36.95738983154297,
+        3.2826850414276123
+      ],
+      [
+        46.38100051879883,
+        -36.83415985107422,
+        3.282343626022339
+      ],
+      [
+        46.59577941894531,
+        -36.7174072265625,
+        3.281985282897949
+      ],
+      [
+        46.81605911254883,
+        -36.59844970703125,
+        3.281599998474121
+      ],
+      [
+        47.03141784667969,
+        -36.48252868652344,
+        3.281219482421875
+      ],
+      [
+        47.24177932739258,
+        -36.3693733215332,
+        3.2808480262756348
+      ],
+      [
+        47.451995849609375,
+        -36.25600051879883,
+        3.280482769012451
+      ],
+      [
+        47.66718292236328,
+        -36.13945007324219,
+        3.280118703842163
+      ],
+      [
+        47.876976013183594,
+        -36.025115966796875,
+        3.2797741889953613
+      ],
+      [
+        48.09152603149414,
+        -35.90729904174805,
+        3.2794318199157715
+      ],
+      [
+        48.30057144165039,
+        -35.79151153564453,
+        3.279106378555298
+      ],
+      [
+        48.51425552368164,
+        -35.67205047607422,
+        3.278775930404663
+      ],
+      [
+        48.72745132446289,
+        -35.55168533325195,
+        3.2784454822540283
+      ],
+      [
+        48.935089111328125,
+        -35.433311462402344,
+        3.278122901916504
+      ],
+      [
+        49.147300720214844,
+        -35.311161041259766,
+        3.277792453765869
+      ],
+      [
+        49.359031677246094,
+        -35.18815612792969,
+        3.2774600982666016
+      ],
+      [
+        49.56529235839844,
+        -35.06729507446289,
+        3.277127742767334
+      ],
+      [
+        49.77615737915039,
+        -34.94276428222656,
+        3.2767810821533203
+      ],
+      [
+        49.986656188964844,
+        -34.817569732666016,
+        3.2764298915863037
+      ],
+      [
+        50.191829681396484,
+        -34.69479751586914,
+        3.27607798576355
+      ],
+      [
+        50.396751403808594,
+        -34.57155227661133,
+        3.275724411010742
+      ],
+      [
+        50.6064338684082,
+        -34.44491958618164,
+        3.2753539085388184
+      ],
+      [
+        50.81596755981445,
+        -34.31796646118164,
+        3.2749834060668945
+      ],
+      [
+        51.0203857421875,
+        -34.19383239746094,
+        3.2746217250823975
+      ],
+      [
+        51.22978973388672,
+        -34.066524505615234,
+        3.2742512226104736
+      ],
+      [
+        51.4390983581543,
+        -33.939151763916016,
+        3.27388072013855
+      ],
+      [
+        51.648502349853516,
+        -33.8117790222168,
+        3.273510217666626
+      ],
+      [
+        51.857906341552734,
+        -33.68449401855469,
+        3.273139715194702
+      ],
+      [
+        52.06232452392578,
+        -33.56036376953125,
+        3.272773027420044
+      ],
+      [
+        52.26674270629883,
+        -33.43645477294922,
+        3.2724015712738037
+      ],
+      [
+        52.47591018676758,
+        -33.30992889404297,
+        3.272026777267456
+      ],
+      [
+        52.67936325073242,
+        -33.1871337890625,
+        3.2717373371124268
+      ],
+      [
+        52.882408142089844,
+        -33.06489181518555,
+        3.2805211544036865
+      ],
+      [
+        53.062496185302734,
+        -32.95661926269531,
+        3.308178186416626
+      ],
+      [
+        53.10289001464844,
+        -32.93264389038086,
+        3.3141918182373047
+      ],
+      [
+        53.10289001464844,
+        -32.93264389038086,
+        3.3141918182373047
+      ],
+      [
+        53.1043815612793,
+        -32.93095397949219,
+        3.303377389907837
+      ],
+      [
+        53.11863708496094,
+        -32.91584014892578,
+        3.3139150142669678
+      ],
+      [
+        53.15251159667969,
+        -32.88024139404297,
+        3.340935468673706
+      ],
+      [
+        53.203948974609375,
+        -32.82639694213867,
+        3.366711139678955
+      ],
+      [
+        53.27582931518555,
+        -32.75135040283203,
+        3.3881616592407227
+      ],
+      [
+        53.35956573486328,
+        -32.66408157348633,
+        3.4027798175811768
+      ],
+      [
+        53.45619583129883,
+        -32.563480377197266,
+        3.4125654697418213
+      ],
+      [
+        53.56660461425781,
+        -32.4485969543457,
+        3.4187748432159424
+      ],
+      [
+        53.68674850463867,
+        -32.32362747192383,
+        3.422222852706909
+      ],
+      [
+        53.81499481201172,
+        -32.190250396728516,
+        3.4237844944000244
+      ],
+      [
+        53.9466667175293,
+        -32.0533447265625,
+        3.4241106510162354
+      ],
+      [
+        54.083595275878906,
+        -31.91099739074707,
+        3.423679828643799
+      ],
+      [
+        54.22483444213867,
+        -31.76418685913086,
+        3.42280650138855
+      ],
+      [
+        54.37675857543945,
+        -31.60628890991211,
+        3.42165470123291
+      ],
+      [
+        54.53189468383789,
+        -31.445091247558594,
+        3.420403480529785
+      ],
+      [
+        54.685970306396484,
+        -31.285015106201172,
+        3.419163465499878
+      ],
+      [
+        54.838401794433594,
+        -31.126670837402344,
+        3.417977809906006
+      ],
+      [
+        54.996273040771484,
+        -30.962678909301758,
+        3.416811943054199
+      ],
+      [
+        55.15559768676758,
+        -30.79717254638672,
+        3.415708303451538
+      ],
+      [
+        55.31230926513672,
+        -30.634380340576172,
+        3.414693593978882
+      ],
+      [
+        55.473854064941406,
+        -30.46656036376953,
+        3.4137187004089355
+      ],
+      [
+        55.63624572753906,
+        -30.297840118408203,
+        3.412806510925293
+      ],
+      [
+        55.79545593261719,
+        -30.13241195678711,
+        3.4119725227355957
+      ],
+      [
+        55.959136962890625,
+        -29.962318420410156,
+        3.4111721515655518
+      ],
+      [
+        56.11940383911133,
+        -29.79576301574707,
+        3.4104387760162354
+      ],
+      [
+        56.28398132324219,
+        -29.624696731567383,
+        3.409731388092041
+      ],
+      [
+        56.448909759521484,
+        -29.4532527923584,
+        3.409064531326294
+      ],
+      [
+        56.61019515991211,
+        -29.28558349609375,
+        3.408447504043579
+      ],
+      [
+        56.775638580322266,
+        -29.113557815551758,
+        3.4078471660614014
+      ],
+      [
+        56.9412841796875,
+        -28.941308975219727,
+        3.407275438308716
+      ],
+      [
+        57.10710906982422,
+        -28.768861770629883,
+        3.4067275524139404
+      ],
+      [
+        57.269134521484375,
+        -28.600372314453125,
+        3.4062139987945557
+      ],
+      [
+        57.431270599365234,
+        -28.431739807128906,
+        3.40571928024292
+      ],
+      [
+        57.60138702392578,
+        -28.254772186279297,
+        3.405217409133911
+      ],
+      [
+        57.76373291015625,
+        -28.08592987060547,
+        3.4047532081604004
+      ],
+      [
+        57.92607879638672,
+        -27.917011260986328,
+        3.4043009281158447
+      ],
+      [
+        58.08857345581055,
+        -27.748018264770508,
+        3.4038596153259277
+      ],
+      [
+        58.25503921508789,
+        -27.5748348236084,
+        3.4034178256988525
+      ],
+      [
+        58.421504974365234,
+        -27.401607513427734,
+        3.402985095977783
+      ],
+      [
+        58.58812713623047,
+        -27.22833251953125,
+        3.402559518814087
+      ],
+      [
+        58.75078582763672,
+        -27.059141159057617,
+        3.402148962020874
+      ],
+      [
+        58.92137908935547,
+        -26.88165855407715,
+        3.4017274379730225
+      ],
+      [
+        59.08403778076172,
+        -26.712430953979492,
+        3.4013266563415527
+      ],
+      [
+        59.2507209777832,
+        -26.53900146484375,
+        3.4009251594543457
+      ],
+      [
+        59.41750717163086,
+        -26.36556625366211,
+        3.400524616241455
+      ],
+      [
+        59.580322265625,
+        -26.196260452270508,
+        3.400134801864624
+      ],
+      [
+        59.747108459472656,
+        -26.022817611694336,
+        3.3997442722320557
+      ],
+      [
+        59.91389465332031,
+        -25.849302291870117,
+        3.3993537425994873
+      ],
+      [
+        60.07670974731445,
+        -25.67991828918457,
+        3.398972511291504
+      ],
+      [
+        60.24349594116211,
+        -25.50640296936035,
+        3.3985819816589355
+      ],
+      [
+        60.40631103515625,
+        -25.337018966674805,
+        3.3982057571411133
+      ],
+      [
+        60.57320022583008,
+        -25.163503646850586,
+        3.397825241088867
+      ],
+      [
+        60.74014663696289,
+        -24.989971160888672,
+        3.397444725036621
+      ],
+      [
+        60.90311813354492,
+        -24.82050895690918,
+        3.397073268890381
+      ],
+      [
+        61.074039459228516,
+        -24.642780303955078,
+        3.396683692932129
+      ],
+      [
+        61.23701095581055,
+        -24.473318099975586,
+        3.3963122367858887
+      ],
+      [
+        61.40395736694336,
+        -24.29972267150879,
+        3.3959317207336426
+      ],
+      [
+        61.57090377807617,
+        -24.126127243041992,
+        3.3955512046813965
+      ],
+      [
+        61.7338752746582,
+        -23.9566650390625,
+        3.3951797485351562
+      ],
+      [
+        61.900821685791016,
+        -23.78301239013672,
+        3.39479923248291
+      ],
+      [
+        62.06776809692383,
+        -23.609336853027344,
+        3.394418716430664
+      ],
+      [
+        62.23073959350586,
+        -23.439796447753906,
+        3.394047260284424
+      ],
+      [
+        62.39768600463867,
+        -23.26612091064453,
+        3.3936667442321777
+      ],
+      [
+        62.5606575012207,
+        -23.096580505371094,
+        3.3932952880859375
+      ],
+      [
+        62.727725982666016,
+        -22.92290496826172,
+        3.3929147720336914
+      ],
+      [
+        62.89085388183594,
+        -22.75336456298828,
+        3.3925516605377197
+      ],
+      [
+        63.057960510253906,
+        -22.579660415649414,
+        3.392181158065796
+      ],
+      [
+        63.22904586791992,
+        -22.40176773071289,
+        3.3918018341064453
+      ],
+      [
+        63.392173767089844,
+        -22.232149124145508,
+        3.3914401531219482
+      ],
+      [
+        63.56325912475586,
+        -22.054256439208984,
+        3.3910608291625977
+      ],
+      [
+        63.72638702392578,
+        -21.8846378326416,
+        3.3906991481781006
+      ],
+      [
+        63.89349365234375,
+        -21.71088218688965,
+        3.3903286457061768
+      ],
+      [
+        64.06060791015625,
+        -21.537126541137695,
+        3.389958143234253
+      ],
+      [
+        64.22787475585938,
+        -21.363323211669922,
+        3.389587640762329
+      ],
+      [
+        64.3951416015625,
+        -21.18948745727539,
+        3.3892171382904053
+      ],
+      [
+        64.56240844726562,
+        -21.01565170288086,
+        3.3888466358184814
+      ],
+      [
+        64.72569274902344,
+        -20.84595489501953,
+        3.3884849548339844
+      ],
+      [
+        64.89295959472656,
+        -20.672119140625,
+        3.3881144523620605
+      ],
+      [
+        65.06022644042969,
+        -20.49826431274414,
+        3.3877439498901367
+      ],
+      [
+        65.2235107421875,
+        -20.328489303588867,
+        3.3873822689056396
+      ],
+      [
+        65.39077758789062,
+        -20.154573440551758,
+        3.387011766433716
+      ],
+      [
+        65.55804443359375,
+        -19.98065757751465,
+        3.386641263961792
+      ],
+      [
+        65.72489929199219,
+        -19.806468963623047,
+        3.3863422870635986
+      ],
+      [
+        65.88607025146484,
+        -19.635032653808594,
+        3.3866989612579346
+      ],
+      [
+        66.04694366455078,
+        -19.456329345703125,
+        3.3887808322906494
+      ],
+      [
+        66.20413208007812,
+        -19.268495559692383,
+        3.393695592880249
+      ],
+      [
+        66.34729766845703,
+        -19.07912254333496,
+        3.401615619659424
+      ],
+      [
+        66.4747085571289,
+        -18.88810157775879,
+        3.41206431388855
+      ],
+      [
+        66.5905532836914,
+        -18.686126708984375,
+        3.4247405529022217
+      ],
+      [
+        66.69031524658203,
+        -18.478260040283203,
+        3.4383950233459473
+      ],
+      [
+        66.77339172363281,
+        -18.26527976989746,
+        3.4521007537841797
+      ],
+      [
+        66.83968353271484,
+        -18.048107147216797,
+        3.465115547180176
+      ],
+      [
+        66.88961791992188,
+        -17.82769775390625,
+        3.476872205734253
+      ],
+      [
+        66.92398834228516,
+        -17.604900360107422,
+        3.487006902694702
+      ],
+      [
+        66.94353485107422,
+        -17.385799407958984,
+        3.495182752609253
+      ],
+      [
+        66.95061492919922,
+        -17.1602840423584,
+        3.5013320446014404
+      ],
+      [
+        66.94776916503906,
+        -16.93960189819336,
+        3.4845595359802246
+      ],
+      [
+        66.93291473388672,
+        -16.707599639892578,
+        3.4833414554595947
+      ],
+      [
+        66.90875244140625,
+        -16.475204467773438,
+        3.483955144882202
+      ],
+      [
+        66.87796783447266,
+        -16.24786949157715,
+        3.4839117527008057
+      ],
+      [
+        66.84261322021484,
+        -16.025590896606445,
+        3.4833147525787354
+      ],
+      [
+        66.80244445800781,
+        -15.79746150970459,
+        3.48234486579895
+      ],
+      [
+        66.75965881347656,
+        -15.568808555603027,
+        3.4812071323394775
+      ],
+      [
+        66.71665954589844,
+        -15.34500789642334,
+        3.4800920486450195
+      ],
+      [
+        66.67252349853516,
+        -15.115069389343262,
+        3.4790656566619873
+      ],
+      [
+        66.63034057617188,
+        -14.889886856079102,
+        3.4782555103302
+      ],
+      [
+        66.58899688720703,
+        -14.658446311950684,
+        3.47766375541687
+      ],
+      [
+        66.55033874511719,
+        -14.426233291625977,
+        3.477320432662964
+      ],
+      [
+        66.51579284667969,
+        -14.198831558227539,
+        3.477205276489258
+      ],
+      [
+        66.4841537475586,
+        -13.965202331542969,
+        3.477273464202881
+      ],
+      [
+        66.45726013183594,
+        -13.736543655395508,
+        3.477471351623535
+      ],
+      [
+        66.43399810791016,
+        -13.501777648925781,
+        3.477752923965454
+      ],
+      [
+        66.4151382446289,
+        -13.266563415527344,
+        3.4780595302581787
+      ],
+      [
+        66.40091705322266,
+        -13.036600112915039,
+        3.478335380554199
+      ],
+      [
+        66.39051055908203,
+        -12.800745964050293,
+        3.478557825088501
+      ],
+      [
+        66.3841781616211,
+        -12.570296287536621,
+        3.478691577911377
+      ],
+      [
+        66.38131713867188,
+        -12.334066390991211,
+        3.478729248046875
+      ],
+      [
+        66.38180541992188,
+        -12.092084884643555,
+        3.478661060333252
+      ],
+      [
+        66.38521575927734,
+        -11.855642318725586,
+        3.4784951210021973
+      ],
+      [
+        66.39091491699219,
+        -11.624764442443848,
+        3.478250503540039
+      ],
+      [
+        66.39857482910156,
+        -11.393823623657227,
+        3.4779396057128906
+      ],
+      [
+        66.40799713134766,
+        -11.157197952270508,
+        3.477569580078125
+      ],
+      [
+        66.41860961914062,
+        -10.920509338378906,
+        3.4771664142608643
+      ],
+      [
+        66.43000793457031,
+        -10.683762550354004,
+        3.476746082305908
+      ],
+      [
+        66.4415512084961,
+        -10.452582359313965,
+        3.4763307571411133
+      ],
+      [
+        66.45368957519531,
+        -10.210053443908691,
+        3.4759023189544678
+      ],
+      [
+        66.46505737304688,
+        -9.978731155395508,
+        3.47550630569458
+      ],
+      [
+        66.4759292602539,
+        -9.747336387634277,
+        3.4751269817352295
+      ],
+      [
+        66.48638153076172,
+        -9.510224342346191,
+        3.4747560024261475
+      ],
+      [
+        66.49594116210938,
+        -9.273040771484375,
+        3.4744014739990234
+      ],
+      [
+        66.50447082519531,
+        -9.035784721374512,
+        3.4740607738494873
+      ],
+      [
+        66.51173400878906,
+        -8.804121017456055,
+        3.473738193511963
+      ],
+      [
+        66.51799774169922,
+        -8.566746711730957,
+        3.473414659500122
+      ],
+      [
+        66.5230712890625,
+        -8.329325675964355,
+        3.4730942249298096
+      ],
+      [
+        66.52682495117188,
+        -8.103171348571777,
+        3.4727864265441895
+      ],
+      [
+        66.52964782714844,
+        -7.86567497253418,
+        3.4724559783935547
+      ],
+      [
+        66.53135681152344,
+        -7.633798122406006,
+        3.4721286296844482
+      ],
+      [
+        66.53213500976562,
+        -7.396238327026367,
+        3.4717864990234375
+      ],
+      [
+        66.5320053100586,
+        -7.152994632720947,
+        3.4714276790618896
+      ],
+      [
+        66.5311050415039,
+        -6.921043872833252,
+        3.4710769653320312
+      ],
+      [
+        66.52947235107422,
+        -6.677757263183594,
+        3.4707045555114746
+      ],
+      [
+        66.52734375,
+        -6.4401068687438965,
+        3.470334053039551
+      ],
+      [
+        66.52476501464844,
+        -6.202435493469238,
+        3.469963550567627
+      ],
+      [
+        66.52188110351562,
+        -5.964743137359619,
+        3.4695851802825928
+      ],
+      [
+        66.518798828125,
+        -5.73268985748291,
+        3.4692137241363525
+      ],
+      [
+        66.51559448242188,
+        -5.494956016540527,
+        3.4688332080841064
+      ],
+      [
+        66.51239013671875,
+        -5.257200241088867,
+        3.4684526920318604
+      ],
+      [
+        66.50926208496094,
+        -5.02508544921875,
+        3.46808123588562
+      ],
+      [
+        66.50627136230469,
+        -4.787288665771484,
+        3.467710018157959
+      ],
+      [
+        66.50347900390625,
+        -4.5551323890686035,
+        3.467348337173462
+      ],
+      [
+        66.5009765625,
+        -4.32295560836792,
+        3.466986656188965
+      ],
+      [
+        66.4986801147461,
+        -4.085095405578613,
+        3.466616153717041
+      ],
+      [
+        66.4967269897461,
+        -3.8528778553009033,
+        3.466254472732544
+      ],
+      [
+        66.49503326416016,
+        -3.614978313446045,
+        3.46588397026062
+      ],
+      [
+        66.49366760253906,
+        -3.3770601749420166,
+        3.4655134677886963
+      ],
+      [
+        66.49262237548828,
+        -3.139122724533081,
+        3.4651429653167725
+      ],
+      [
+        66.49188995361328,
+        -2.9011666774749756,
+        3.4647724628448486
+      ],
+      [
+        66.491455078125,
+        -2.66886043548584,
+        3.4644107818603516
+      ],
+      [
+        66.49126434326172,
+        -2.4365389347076416,
+        3.4640491008758545
+      ],
+      [
+        66.49126434326172,
+        -2.1985349655151367,
+        3.4636785984039307
+      ],
+      [
+        66.49158477783203,
+        -1.9605146646499634,
+        3.463308095932007
+      ],
+      [
+        66.49199676513672,
+        -1.7224763631820679,
+        3.462937593460083
+      ],
+      [
+        66.49263763427734,
+        -1.4844220876693726,
+        3.462567090988159
+      ],
+      [
+        66.4932632446289,
+        -1.2520205974578857,
+        3.462205410003662
+      ],
+      [
+        66.4940185546875,
+        -1.0139349699020386,
+        3.4618349075317383
+      ],
+      [
+        66.49495697021484,
+        -0.781501293182373,
+        3.461473226547241
+      ],
+      [
+        66.49589538574219,
+        -0.5490500330924988,
+        3.461111545562744
+      ],
+      [
+        66.49685668945312,
+        -0.3109113574028015,
+        3.4607410430908203
+      ],
+      [
+        66.49781799316406,
+        -0.07275623083114624,
+        3.4603705406188965
+      ],
+      [
+        66.49869537353516,
+        0.16541513800621033,
+        3.4600000381469727
+      ],
+      [
+        66.49933624267578,
+        0.4036034643650055,
+        3.459629535675049
+      ],
+      [
+        66.4999771118164,
+        0.6418089270591736,
+        3.459259033203125
+      ],
+      [
+        66.50061798095703,
+        0.8800320029258728,
+        3.458888530731201
+      ],
+      [
+        66.501220703125,
+        1.1182727813720703,
+        3.4585180282592773
+      ],
+      [
+        66.50154113769531,
+        1.356531023979187,
+        3.4581475257873535
+      ],
+      [
+        66.5018539428711,
+        1.5891329050064087,
+        3.4577858448028564
+      ],
+      [
+        66.5021743774414,
+        1.8274239301681519,
+        3.4574153423309326
+      ],
+      [
+        66.50236511230469,
+        2.065730094909668,
+        3.457044839859009
+      ],
+      [
+        66.50236511230469,
+        2.3040504455566406,
+        3.456674337387085
+      ],
+      [
+        66.50236511230469,
+        2.542386770248413,
+        3.456303834915161
+      ],
+      [
+        66.50236511230469,
+        2.786411762237549,
+        3.4559245109558105
+      ],
+      [
+        66.50236511230469,
+        3.0247788429260254,
+        3.4555540084838867
+      ],
+      [
+        66.5023193359375,
+        3.263160467147827,
+        3.455183506011963
+      ],
+      [
+        66.50200653076172,
+        3.495882511138916,
+        3.454821825027466
+      ],
+      [
+        66.5016860961914,
+        3.734297752380371,
+        3.454451322555542
+      ],
+      [
+        66.50137329101562,
+        3.967052936553955,
+        3.454089641571045
+      ],
+      [
+        66.50106048583984,
+        4.199822425842285,
+        3.453727960586548
+      ],
+      [
+        66.50074005126953,
+        4.438285827636719,
+        3.453357458114624
+      ],
+      [
+        66.50042724609375,
+        4.671089172363281,
+        3.452995777130127
+      ],
+      [
+        66.50010681152344,
+        4.909583568572998,
+        3.452625274658203
+      ],
+      [
+        66.49978637695312,
+        5.148094177246094,
+        3.4522547721862793
+      ],
+      [
+        66.49946594238281,
+        5.386620998382568,
+        3.4518842697143555
+      ],
+      [
+        66.49942779541016,
+        5.619484901428223,
+        3.4515225887298584
+      ],
+      [
+        66.49942779541016,
+        5.852367401123047,
+        3.4511609077453613
+      ],
+      [
+        66.49942779541016,
+        6.090946674346924,
+        3.4507904052734375
+      ],
+      [
+        66.49942779541016,
+        6.32954216003418,
+        3.4504199028015137
+      ],
+      [
+        66.49942779541016,
+        6.562471866607666,
+        3.4500582218170166
+      ],
+      [
+        66.49942779541016,
+        6.801098823547363,
+        3.4496877193450928
+      ],
+      [
+        66.49942779541016,
+        7.039742469787598,
+        3.449317216873169
+      ],
+      [
+        66.49942779541016,
+        7.278404235839844,
+        3.448946714401245
+      ],
+      [
+        66.49942779541016,
+        7.511397838592529,
+        3.448585033416748
+      ],
+      [
+        66.49942779541016,
+        7.750089168548584,
+        3.448214530944824
+      ],
+      [
+        66.49942779541016,
+        7.983110427856445,
+        3.447852849960327
+      ],
+      [
+        66.49942779541016,
+        8.23320198059082,
+        3.44746470451355
+      ],
+      [
+        66.49942779541016,
+        8.47193431854248,
+        3.447094202041626
+      ],
+      [
+        66.49942779541016,
+        8.705013275146484,
+        3.446732521057129
+      ],
+      [
+        66.49942779541016,
+        8.943777084350586,
+        3.446362018585205
+      ],
+      [
+        66.49942779541016,
+        9.182571411132812,
+        3.4459915161132812
+      ],
+      [
+        66.49942779541016,
+        9.421375274658203,
+        3.4456210136413574
+      ],
+      [
+        66.49942779541016,
+        9.654504776000977,
+        3.4452593326568604
+      ],
+      [
+        66.49942779541016,
+        9.893348693847656,
+        3.4448888301849365
+      ],
+      [
+        66.49942779541016,
+        10.126505851745605,
+        3.4445271492004395
+      ],
+      [
+        66.49942779541016,
+        10.365375518798828,
+        3.4441566467285156
+      ],
+      [
+        66.49942779541016,
+        10.604259490966797,
+        3.443786144256592
+      ],
+      [
+        66.49942779541016,
+        10.843143463134766,
+        3.443415641784668
+      ],
+      [
+        66.49942779541016,
+        11.082064628601074,
+        3.443045139312744
+      ],
+      [
+        66.49942779541016,
+        11.315299987792969,
+        3.442683458328247
+      ],
+      [
+        66.49942779541016,
+        11.554244995117188,
+        3.4423129558563232
+      ],
+      [
+        66.49942779541016,
+        11.793209075927734,
+        3.4419424533843994
+      ],
+      [
+        66.49942779541016,
+        12.026483535766602,
+        3.4415807723999023
+      ],
+      [
+        66.49942779541016,
+        12.265481948852539,
+        3.4412102699279785
+      ],
+      [
+        66.49942779541016,
+        12.510176658630371,
+        3.440830945968628
+      ],
+      [
+        66.49942779541016,
+        12.743498802185059,
+        3.440469264984131
+      ],
+      [
+        66.49942779541016,
+        12.982542991638184,
+        3.440098762512207
+      ],
+      [
+        66.49942779541016,
+        13.215895652770996,
+        3.43973708152771
+      ],
+      [
+        66.49942779541016,
+        13.454962730407715,
+        3.439366579055786
+      ],
+      [
+        66.49942779541016,
+        13.711124420166016,
+        3.438969612121582
+      ],
+      [
+        66.49942779541016,
+        13.944520950317383,
+        3.438607931137085
+      ],
+      [
+        66.49942779541016,
+        14.183645248413086,
+        3.438237428665161
+      ],
+      [
+        66.49942779541016,
+        14.422769546508789,
+        3.4378669261932373
+      ],
+      [
+        66.49942779541016,
+        14.661920547485352,
+        3.4374964237213135
+      ],
+      [
+        66.49942779541016,
+        14.901084899902344,
+        3.4371259212493896
+      ],
+      [
+        66.49942779541016,
+        15.134561538696289,
+        3.4367642402648926
+      ],
+      [
+        66.49942779541016,
+        15.37376594543457,
+        3.4363937377929688
+      ],
+      [
+        66.49942779541016,
+        15.612970352172852,
+        3.436023235321045
+      ],
+      [
+        66.49942779541016,
+        15.846506118774414,
+        3.435661554336548
+      ],
+      [
+        66.49942779541016,
+        16.085763931274414,
+        3.435291051864624
+      ],
+      [
+        66.49942779541016,
+        16.325048446655273,
+        3.4349205493927
+      ],
+      [
+        66.49942779541016,
+        16.564332962036133,
+        3.4345500469207764
+      ],
+      [
+        66.49942779541016,
+        16.79792022705078,
+        3.4341883659362793
+      ],
+      [
+        66.49942779541016,
+        17.03720474243164,
+        3.4338178634643555
+      ],
+      [
+        66.49942779541016,
+        17.276512145996094,
+        3.4334473609924316
+      ],
+      [
+        66.49942779541016,
+        17.51587677001953,
+        3.433076858520508
+      ],
+      [
+        66.49942779541016,
+        17.749542236328125,
+        3.4327151775360107
+      ],
+      [
+        66.49942779541016,
+        17.988906860351562,
+        3.432344675064087
+      ],
+      [
+        66.49942779541016,
+        18.228271484375,
+        3.431974172592163
+      ],
+      [
+        66.49942779541016,
+        18.4676570892334,
+        3.4316036701202393
+      ],
+      [
+        66.49942779541016,
+        18.701400756835938,
+        3.431241989135742
+      ],
+      [
+        66.49942779541016,
+        18.94654655456543,
+        3.4308626651763916
+      ],
+      [
+        66.49942779541016,
+        19.191692352294922,
+        3.430483341217041
+      ],
+      [
+        66.49942779541016,
+        19.42543601989746,
+        3.430121660232544
+      ],
+      [
+        66.49942779541016,
+        19.664901733398438,
+        3.42975115776062
+      ],
+      [
+        66.49942779541016,
+        19.898723602294922,
+        3.429389476776123
+      ],
+      [
+        66.49942779541016,
+        20.138248443603516,
+        3.429018974304199
+      ],
+      [
+        66.49942779541016,
+        20.3720703125,
+        3.428657293319702
+      ],
+      [
+        66.49942779541016,
+        20.605892181396484,
+        3.428295612335205
+      ],
+      [
+        66.49923706054688,
+        20.845417022705078,
+        3.4279696941375732
+      ],
+      [
+        66.49714660644531,
+        21.079097747802734,
+        3.428206443786621
+      ],
+      [
+        66.49011993408203,
+        21.317800521850586,
+        3.4301207065582275
+      ],
+      [
+        66.47530364990234,
+        21.54927635192871,
+        3.434647798538208
+      ],
+      [
+        66.4489517211914,
+        21.783536911010742,
+        3.4425551891326904
+      ],
+      [
+        66.40879821777344,
+        22.01338768005371,
+        3.4536209106445312
+      ],
+      [
+        66.35326385498047,
+        22.237321853637695,
+        3.4670114517211914
+      ],
+      [
+        66.28353118896484,
+        22.448942184448242,
+        3.4812209606170654
+      ],
+      [
+        66.1962661743164,
+        22.657493591308594,
+        3.495950698852539
+      ],
+      [
+        66.09732818603516,
+        22.852981567382812,
+        3.497908353805542
+      ],
+      [
+        65.98268127441406,
+        23.04434585571289,
+        3.4857382774353027
+      ],
+      [
+        65.85244750976562,
+        23.224515914916992,
+        3.4936981201171875
+      ],
+      [
+        65.71334075927734,
+        23.3911190032959,
+        3.5014514923095703
+      ],
+      [
+        65.56159210205078,
+        23.554073333740234,
+        3.486398696899414
+      ],
+      [
+        65.40320587158203,
+        23.7042179107666,
+        3.48595929145813
+      ],
+      [
+        65.23674011230469,
+        23.847145080566406,
+        3.4875080585479736
+      ],
+      [
+        65.0635986328125,
+        23.9840087890625,
+        3.4882161617279053
+      ],
+      [
+        64.8804931640625,
+        24.119033813476562,
+        3.4880640506744385
+      ],
+      [
+        64.6927490234375,
+        24.249969482421875,
+        3.4872612953186035
+      ],
+      [
+        64.50598907470703,
+        24.374956130981445,
+        3.4860777854919434
+      ],
+      [
+        64.30744171142578,
+        24.50418472290039,
+        3.4846324920654297
+      ],
+      [
+        64.11178588867188,
+        24.629629135131836,
+        3.4832022190093994
+      ],
+      [
+        63.91994857788086,
+        24.75230598449707,
+        3.4819228649139404
+      ],
+      [
+        63.72795104980469,
+        24.876001358032227,
+        3.480848789215088
+      ],
+      [
+        63.531822204589844,
+        25.004501342773438,
+        3.4800150394439697
+      ],
+      [
+        63.34143829345703,
+        25.132280349731445,
+        3.479475975036621
+      ],
+      [
+        63.14345169067383,
+        25.26927375793457,
+        3.47918701171875
+      ],
+      [
+        62.952152252197266,
+        25.40639305114746,
+        3.479138135910034
+      ],
+      [
+        62.763248443603516,
+        25.547027587890625,
+        3.4792630672454834
+      ],
+      [
+        62.58138656616211,
+        25.687814712524414,
+        3.479494094848633
+      ],
+      [
+        62.39783477783203,
+        25.835628509521484,
+        3.4797799587249756
+      ],
+      [
+        62.22138214111328,
+        25.983360290527344,
+        3.4800567626953125
+      ],
+      [
+        62.047607421875,
+        26.13435173034668,
+        3.480288505554199
+      ],
+      [
+        61.876426696777344,
+        26.28838539123535,
+        3.480445384979248
+      ],
+      [
+        61.70359420776367,
+        26.449085235595703,
+        3.4805078506469727
+      ],
+      [
+        61.53309631347656,
+        26.61244010925293,
+        3.4804654121398926
+      ],
+      [
+        61.36470031738281,
+        26.77813720703125,
+        3.4803197383880615
+      ],
+      [
+        61.20206069946289,
+        26.941823959350586,
+        3.4800875186920166
+      ],
+      [
+        61.036949157714844,
+        27.111162185668945,
+        3.47977352142334
+      ],
+      [
+        60.87305450439453,
+        27.281848907470703,
+        3.479400873184204
+      ],
+      [
+        60.71005630493164,
+        27.453567504882812,
+        3.4789881706237793
+      ],
+      [
+        60.55152130126953,
+        27.62189483642578,
+        3.4785633087158203
+      ],
+      [
+        60.393314361572266,
+        27.7906494140625,
+        3.478133201599121
+      ],
+      [
+        60.235191345214844,
+        27.9595947265625,
+        3.4777066707611084
+      ],
+      [
+        60.073036193847656,
+        28.132610321044922,
+        3.477282762527466
+      ],
+      [
+        59.9144172668457,
+        28.301280975341797,
+        3.4768872261047363
+      ],
+      [
+        59.76307678222656,
+        28.461355209350586,
+        3.476529121398926
+      ],
+      [
+        59.58776092529297,
+        28.64546012878418,
+        3.4761366844177246
+      ],
+      [
+        59.42334747314453,
+        28.816593170166016,
+        3.4757885932922363
+      ],
+      [
+        59.25810241699219,
+        28.986963272094727,
+        3.4754531383514404
+      ],
+      [
+        59.09198760986328,
+        29.156513214111328,
+        3.4751243591308594
+      ],
+      [
+        58.92897033691406,
+        29.32121467590332,
+        3.474811553955078
+      ],
+      [
+        58.7611083984375,
+        29.489086151123047,
+        3.4744911193847656
+      ],
+      [
+        58.59238052368164,
+        29.65613555908203,
+        3.4741621017456055
+      ],
+      [
+        58.4268913269043,
+        29.81844139099121,
+        3.4738383293151855
+      ],
+      [
+        58.25661087036133,
+        29.983976364135742,
+        3.4734978675842285
+      ],
+      [
+        58.08565139770508,
+        30.148839950561523,
+        3.473149061203003
+      ],
+      [
+        57.918182373046875,
+        30.3091983795166,
+        3.472801685333252
+      ],
+      [
+        57.75020217895508,
+        30.469066619873047,
+        3.47244930267334
+      ],
+      [
+        57.57768249511719,
+        30.63240623474121,
+        3.472078800201416
+      ],
+      [
+        57.404808044433594,
+        30.7954044342041,
+        3.471708297729492
+      ],
+      [
+        57.23167037963867,
+        30.958148956298828,
+        3.471330165863037
+      ],
+      [
+        57.05833053588867,
+        31.1207218170166,
+        3.470949649810791
+      ],
+      [
+        56.88484573364258,
+        31.283193588256836,
+        3.470569133758545
+      ],
+      [
+        56.71133041381836,
+        31.445653915405273,
+        3.470188617706299
+      ],
+      [
+        56.53781509399414,
+        31.608152389526367,
+        3.4698081016540527
+      ],
+      [
+        56.368507385253906,
+        31.766874313354492,
+        3.4694395065307617
+      ],
+      [
+        56.19929504394531,
+        31.92574119567871,
+        3.4690778255462646
+      ],
+      [
+        56.026119232177734,
+        32.088653564453125,
+        3.468707323074341
+      ],
+      [
+        55.857242584228516,
+        32.24791717529297,
+        3.4683456420898438
+      ],
+      [
+        55.6844367980957,
+        32.41127395629883,
+        3.46797513961792
+      ],
+      [
+        55.5118293762207,
+        32.57489776611328,
+        3.467604637145996
+      ],
+      [
+        55.34355926513672,
+        32.73484802246094,
+        3.467242956161499
+      ],
+      [
+        55.17549514770508,
+        32.89506149291992,
+        3.466881275177002
+      ],
+      [
+        55.00762176513672,
+        33.05548858642578,
+        3.466519594192505
+      ],
+      [
+        54.83584976196289,
+        33.22008514404297,
+        3.466149091720581
+      ],
+      [
+        54.65611267089844,
+        33.39273452758789,
+        3.4657609462738037
+      ],
+      [
+        54.48470687866211,
+        33.5577392578125,
+        3.46539044380188
+      ],
+      [
+        54.31751251220703,
+        33.718994140625,
+        3.465028762817383
+      ],
+      [
+        54.14639663696289,
+        33.88433837890625,
+        3.464658260345459
+      ],
+      [
+        53.979434967041016,
+        34.0458869934082,
+        3.464296579360962
+      ],
+      [
+        53.80851745605469,
+        34.21139144897461,
+        3.4639170169830322
+      ],
+      [
+        53.641971588134766,
+        34.37286376953125,
+        3.463548183441162
+      ],
+      [
+        53.47212600708008,
+        34.537689208984375,
+        3.4632344245910645
+      ],
+      [
+        53.30391311645508,
+        34.70108413696289,
+        3.4632554054260254
+      ],
+      [
+        53.142860412597656,
+        34.857688903808594,
+        3.464676856994629
+      ],
+      [
+        52.985042572021484,
+        35.01134490966797,
+        3.474797010421753
+      ],
+      [
+        52.84540557861328,
+        35.147403717041016,
+        3.4979708194732666
+      ]
+    ],
+    "timestamps": [
+      0.0,
+      0.006000128,
+      0.132002816,
+      0.258005504,
+      0.384008192,
+      0.507010816,
+      0.633013504,
+      0.759016192,
+      0.882018816,
+      1.008021504,
+      1.131024128,
+      1.257026816,
+      1.383029504,
+      1.506032128,
+      1.629034752,
+      1.75503744,
+      1.881040128,
+      2.001042688,
+      2.127045376,
+      2.253048064,
+      2.382050816,
+      2.50505344,
+      2.631056128,
+      2.757058816,
+      2.88006144,
+      3.006064128,
+      3.132066816,
+      3.25506944,
+      3.381072128,
+      3.504074752,
+      3.627077376,
+      3.753080064,
+      3.876082688,
+      4.002085376,
+      4.128088064,
+      4.248090624,
+      4.374093312,
+      4.497095936,
+      4.623098624,
+      4.749101312,
+      4.875104,
+      4.998106624,
+      5.124109312,
+      5.250112,
+      5.376114688,
+      5.502117376,
+      5.628120064,
+      5.757122816,
+      5.88012544,
+      6.006128128,
+      6.129130752,
+      6.25513344,
+      6.381136128,
+      6.504138752,
+      6.627141376,
+      6.753144064,
+      6.879146752,
+      7.002149376,
+      7.128152064,
+      7.26015488,
+      7.386157568,
+      7.509160192,
+      7.63516288,
+      7.761165568,
+      7.887168256,
+      8.01017088,
+      8.136173568,
+      8.259176192,
+      8.382178816,
+      8.508181504,
+      8.634184192,
+      8.76018688,
+      8.883189504,
+      9.012192256,
+      9.132194816,
+      9.258197504,
+      9.387200256,
+      9.513202944,
+      9.639205632,
+      9.76520832,
+      9.891211008,
+      10.017213696,
+      10.14021632,
+      10.269219072,
+      10.392221696,
+      10.518224384,
+      10.641227008,
+      10.767229696,
+      10.893232384,
+      11.019235072,
+      11.14523776,
+      11.271240448,
+      11.394243072,
+      11.526245888,
+      11.652248576,
+      11.7752512,
+      11.901253888,
+      12.027256576,
+      12.153259264,
+      12.279261952,
+      12.40526464,
+      12.531267328,
+      12.66027008,
+      12.786272768,
+      12.912275456,
+      13.03527808,
+      13.161280768,
+      13.284283392,
+      13.407286016,
+      13.533288704,
+      13.659291392,
+      13.78529408,
+      13.908296704,
+      14.031299328,
+      14.154301952,
+      14.28030464,
+      14.403307264,
+      14.526309888,
+      14.652312576,
+      14.778315264,
+      14.904317952,
+      15.027320576,
+      15.153323264,
+      15.276325888,
+      15.399328512,
+      15.5253312,
+      15.648333824,
+      15.774336512,
+      15.9003392,
+      16.023341824,
+      16.149344512,
+      16.272347136,
+      16.398349824,
+      16.521352448,
+      16.6503552,
+      16.776357888,
+      16.902360576,
+      17.0253632,
+      17.154365952,
+      17.28036864,
+      17.406371328,
+      17.532374016,
+      17.658376704,
+      17.781379328,
+      17.913382144,
+      18.036384768,
+      18.162387456,
+      18.288390144,
+      18.414392832,
+      18.537395456,
+      18.663398144,
+      18.786400768,
+      18.912403456,
+      19.03540608,
+      19.161408768,
+      19.287411456,
+      19.413414144,
+      19.536416768,
+      19.662419456,
+      19.788422144,
+      19.914424832,
+      20.046427648,
+      20.172430336,
+      20.301433088,
+      20.427435776,
+      20.5504384,
+      20.673441024,
+      20.799443712,
+      20.922446336,
+      21.048449024,
+      21.171451648,
+      21.297454336,
+      21.423457024,
+      21.546459648,
+      21.672462336,
+      21.798465024,
+      21.921467648,
+      22.047470336,
+      22.173473024,
+      22.296475648,
+      22.419478272,
+      22.54548096,
+      22.671483648,
+      22.794486272,
+      22.92048896,
+      23.046491648,
+      23.172494336,
+      23.298497024,
+      23.421499648,
+      23.544502272,
+      23.67050496,
+      23.796507648,
+      23.919510272,
+      24.042512896,
+      24.042512896,
+      24.048513024000002,
+      24.171515648000003,
+      24.294518272,
+      24.42052096,
+      24.543523584000003,
+      24.672526336,
+      24.795528960000002,
+      24.918531584,
+      25.044534272,
+      25.170536960000003,
+      25.296539648000003,
+      25.419542272,
+      25.542544896000003,
+      25.66554752,
+      25.794550272000002,
+      25.923553024,
+      26.049555712,
+      26.172558336,
+      26.298561024,
+      26.424563712,
+      26.547566336000003,
+      26.673569024000003,
+      26.799571712000002,
+      26.922574336,
+      27.048577024,
+      27.171579648,
+      27.297582336,
+      27.423585024,
+      27.546587648000003,
+      27.672590336000003,
+      27.798593024000002,
+      27.924595712000002,
+      28.047598336,
+      28.17060096,
+      28.299603712,
+      28.422606336,
+      28.545608960000003,
+      28.668611584,
+      28.794614272,
+      28.920616960000004,
+      29.046619648000004,
+      29.169622272,
+      29.298625024000003,
+      29.421627648,
+      29.547630336,
+      29.673633024,
+      29.796635648000002,
+      29.922638336000002,
+      30.048641024000002,
+      30.171643648,
+      30.297646336,
+      30.42064896,
+      30.546651648,
+      30.672654336,
+      30.795656960000002,
+      30.924659712,
+      31.047662336000002,
+      31.173665024,
+      31.299667712,
+      31.422670336000003,
+      31.548673024000003,
+      31.674675712000003,
+      31.797678336,
+      31.923681024,
+      32.046683648,
+      32.172686336,
+      32.29568896,
+      32.421691648,
+      32.5506944,
+      32.673697024,
+      32.802699776,
+      32.925702400000006,
+      33.051705088000006,
+      33.177707776000005,
+      33.303710464000005,
+      33.429713152000005,
+      33.555715840000005,
+      33.678718464,
+      33.804721152,
+      33.93072384,
+      34.053726464,
+      34.179729152,
+      34.30573184,
+      34.431734528,
+      34.554737152,
+      34.68073984,
+      34.809742592,
+      34.93574528,
+      35.058747904,
+      35.184750592,
+      35.31075328,
+      35.436755968,
+      35.562758656,
+      35.688761344,
+      35.814764032,
+      35.937766656,
+      36.063769344,
+      36.186771968,
+      36.31577472,
+      36.444777472,
+      36.57078016,
+      36.693782784,
+      36.819785472,
+      36.94578816,
+      37.068790784,
+      37.194793472,
+      37.317796096,
+      37.443798784,
+      37.569801472,
+      37.692804096,
+      37.818806784,
+      37.941809408,
+      38.067812096,
+      38.193814784000004,
+      38.316817408000006,
+      38.442820096000005,
+      38.56582272,
+      38.691825408,
+      38.820828160000005,
+      38.946830848000005,
+      39.069833472,
+      39.192836096,
+      39.318838784,
+      39.444841472,
+      39.57084416,
+      39.693846784,
+      39.822849536,
+      39.94585216,
+      40.068854784,
+      40.194857472,
+      40.32086016,
+      40.446862848,
+      40.569865472000004,
+      40.69586816,
+      40.821870848,
+      40.941873408000006,
+      41.067876096000006,
+      41.19087872,
+      41.316881408,
+      41.445884160000006,
+      41.568886784,
+      41.697889536000005,
+      41.823892224000005,
+      41.949894912000005,
+      42.075897600000005,
+      42.198900224,
+      42.324902912,
+      42.4509056,
+      42.573908224,
+      42.699910912,
+      42.822913536,
+      42.94591616,
+      43.071918848,
+      43.194921472000004,
+      43.320924160000004,
+      43.446926848000004,
+      43.572929536000004,
+      43.698932224,
+      43.821934848,
+      43.94493747200001,
+      44.070940160000006,
+      44.196942848000006,
+      44.322945536000006,
+      44.448948224000006,
+      44.571950848,
+      44.697953536,
+      44.82095616,
+      44.943958784,
+      45.069961472,
+      45.19596416,
+      45.321966848,
+      45.447969536,
+      45.573972224,
+      45.699974912,
+      45.8259776,
+      45.951980288,
+      46.074982912,
+      46.2009856,
+      46.326988288,
+      46.452990976,
+      46.578993664,
+      46.707996416,
+      46.833999104,
+      46.960001792,
+      47.083004416,
+      47.209007104,
+      47.332009728,
+      47.455012352,
+      47.58101504,
+      47.704017664000006,
+      47.830020352000005,
+      47.956023040000005,
+      48.082025728000005,
+      48.205028352,
+      48.328030976,
+      48.454033664,
+      48.580036352,
+      48.703038976,
+      48.829041664,
+      48.955044352,
+      49.08104704,
+      49.204049664,
+      49.330052352,
+      49.453054976000004,
+      49.585057792,
+      49.71106048,
+      49.834063104,
+      49.960065792,
+      50.08606848,
+      50.212071168,
+      50.335073792,
+      50.46107648,
+      50.584079104,
+      50.710081792,
+      50.83608448,
+      50.962087168,
+      51.088089856,
+      51.211092480000005,
+      51.337095168000005,
+      51.463097856000005,
+      51.58610048,
+      51.712103168,
+      51.841105920000004,
+      51.964108544,
+      52.090111232,
+      52.21311385600001,
+      52.33911654400001,
+      52.474119424,
+      52.597122048,
+      52.723124736,
+      52.849127424,
+      52.975130112,
+      53.1011328,
+      53.224135423999996,
+      53.350138112,
+      53.4761408,
+      53.599143424000005,
+      53.725146112000004,
+      53.851148800000004,
+      53.977151488000004,
+      54.100154112,
+      54.2261568,
+      54.352159488,
+      54.478162176,
+      54.60116480000001,
+      54.727167488000006,
+      54.853170176000006,
+      54.979172864000006,
+      55.102175488,
+      55.231178240000006,
+      55.360180992,
+      55.483183616000005,
+      55.609186304000005,
+      55.732188928,
+      55.858191616,
+      55.98119424,
+      56.104196864,
+      56.230199552,
+      56.353202175999996,
+      56.479204863999996,
+      56.602207488000005,
+      56.728210176000005,
+      56.854212864000004,
+      56.980215552000004,
+      57.103218176,
+      57.229220864,
+      57.35222348800001,
+      57.47822617600001,
+      57.60422886400001,
+      57.727231488,
+      57.853234176,
+      57.976236799999995,
+      58.099239424000004,
+      58.222242048,
+      58.348244736,
+      58.474247424,
+      58.59725004800001,
+      58.7262528,
+      58.852255488,
+      58.975258112000006,
+      59.098260736,
+      59.224263424,
+      59.34726604800001,
+      59.4762688,
+      59.602271488,
+      59.728274176,
+      59.85127680000001,
+      59.97727948800001,
+      60.100282112,
+      60.223284736,
+      60.346287360000005,
+      60.472290048000005,
+      60.598292736000005,
+      60.724295424000005,
+      60.847298048,
+      60.973300736,
+      61.099303424,
+      61.225306112,
+      61.34830873600001,
+      61.47131136,
+      61.594313983999996,
+      61.720316671999996,
+      61.843319296000004,
+      61.960321792,
+      62.095324672000004,
+      62.221327360000004,
+      62.347330048,
+      62.473332736,
+      62.59633536,
+      62.722338048,
+      62.848340736,
+      62.971343360000006,
+      63.097346048000006,
+      63.223348736000005,
+      63.34635136,
+      63.472354048,
+      63.59535667200001,
+      63.72135936000001,
+      63.84736204800001,
+      63.97336473600001,
+      64.09936742400001,
+      64.22537011200001,
+      64.35137280000001,
+      64.474375424,
+      64.597378048,
+      64.723380736,
+      64.84638336,
+      64.972386048,
+      65.098388736,
+      65.22139136,
+      65.344393984,
+      65.467396608,
+      65.593399296,
+      65.725402112,
+      65.8514048,
+      65.974407424,
+      66.100410112,
+      66.223412736,
+      66.349415424,
+      66.47241804800001,
+      66.59842073600001,
+      66.72442342400001,
+      66.847426048,
+      66.973428736,
+      67.09643136
+    ],
+    "distance_m": 124.69411364489235,
+    "min_clearance_m": 2.1492059487442394,
+    "collision_position": null,
+    "collision_object": ""
+  }
+}
