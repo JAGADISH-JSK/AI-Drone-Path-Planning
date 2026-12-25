@@ -2,22 +2,82 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import math
 import numpy as np
 
 from src.environment.models import (
     MissionStep,
     Obstacle3D,
+    ObstacleShape,
     ReplanEvent,
     WorldSpec,
 )
 from src.environment.voxel_grid import VoxelGrid3D
 from src.perception.opencv_mapper import OpenCVObstacleMapper
-from src.planning.astar_3d import AStar3DPlanner, compute_path_length
+from src.planning.astar_3d import AStar3DPlanner, PlanResult, compute_path_length
 from src.planning.collision import TrajectoryCollisionChecker
 from src.simulation.backend import SimulationBackend
 from src.simulation.virtual_backend import VirtualDroneBackend
+
+
+def flight_grid(world: WorldSpec, altitude: float) -> VoxelGrid3D:
+    """Shared fixed-height preview and execution grid. Never snap user endpoints."""
+    res = world.resolution
+    grid = VoxelGrid3D(
+        (*world.bounds_min[:2], altitude - res / 2),
+        (*world.bounds_max[:2], altitude + res / 2),
+        resolution=res,
+        inflation_radius_m=world.drone_radius + 1.5,
+    )
+    # Include surfaces just above/below the flight plane and small objects
+    # between voxel centres. Use a conservative footprint for round actors.
+    footprints = []
+    for obstacle in world.obstacles:
+        cx, cy, cz = obstacle.center
+        hx, hy, hz = obstacle.half_extents()
+        if obstacle.shape == ObstacleShape.SPHERE:
+            hx = hy = hz = max(hx, hy, hz)
+        if abs(altitude - cz) > hz + world.drone_radius + 0.6:
+            continue
+        footprints.append(replace(
+            obstacle, center=(cx, cy, altitude), shape=ObstacleShape.BOX,
+            size=(2 * hx + res, 2 * hy + res, res),
+        ))
+    grid.stamp_obstacles(footprints, include_unknown=True)
+    for name, point in (("Source", world.start), ("Destination", world.goal)):
+        if not all(lo <= p < hi for p, lo, hi in zip(point[:2], world.bounds_min, world.bounds_max)):
+            raise ValueError(f"{name} is outside the scene bounds.")
+        if grid.is_occupied_world(point):
+            raise ValueError(f"{name} is blocked or too close to an obstacle or map edge.")
+    x, y, z = world.start
+    for offset in (1.5, 1.0, 0.5):
+        if any(o.distance_to_point((x, y, z - offset), 0) < world.drone_radius + 0.5
+               for o in world.obstacles):
+            raise ValueError("Start is too close to an obstacle for vertical takeoff.")
+    return grid
+
+
+def plan_legs(planner: AStar3DPlanner, grid: VoxelGrid3D, world: WorldSpec,
+              stops: list[tuple[float, float, float]], spacing: float,
+              fixed_height: bool) -> list[PlanResult]:
+    """Preview and flight must use the same stops, with no snapping at a pickup."""
+    points = [world.start, *stops]
+    if fixed_height:
+        for point in stops[:-1]:
+            if not all(lo <= p < hi for p, lo, hi in zip(point[:2], world.bounds_min, world.bounds_max)):
+                raise ValueError("Pickup is outside the scene bounds.")
+            if grid.is_occupied_world(point):
+                raise ValueError("Pickup is blocked or too close to an obstacle or map edge.")
+        if any(math.dist(a, b) < 1.5 for a, b in zip(points, points[1:])):
+            raise ValueError("Choose consecutive stops at least 1.5 m apart.")
+    legs = []
+    for start, end in zip(points, points[1:]):
+        result = planner.plan(start, end, grid, subdivide_max_step_m=spacing)
+        legs.append(result)
+        if not result.success:
+            break
+    return legs
 
 
 @dataclass
@@ -69,40 +129,27 @@ class NavigationPipeline:
         self.waypoint_tolerance_m = waypoint_tolerance_m
         self.waypoint_spacing_m = waypoint_spacing_m
         self.capture_visuals = capture_visuals
+        self.fixed_height = fixed_altitude_m is not None
 
         inflation_radius = world.drone_radius + safety_margin_m
-        grid_bounds_min = world.bounds_min
-        grid_bounds_max = world.bounds_max
         if fixed_altitude_m is not None:
             if not math.isfinite(fixed_altitude_m):
                 raise ValueError("fixed_altitude_m must be finite")
-            grid_bounds_min = (
-                world.bounds_min[0],
-                world.bounds_min[1],
-                fixed_altitude_m - 0.5,
+            self.voxel_grid = flight_grid(world, fixed_altitude_m)
+        else:
+            self.voxel_grid = VoxelGrid3D(
+                bounds_min=world.bounds_min,
+                bounds_max=world.bounds_max,
+                resolution=world.resolution,
+                inflation_radius_m=inflation_radius,
             )
-            grid_bounds_max = (
-                world.bounds_max[0],
-                world.bounds_max[1],
-                fixed_altitude_m + 0.5,
+            mapped_obstacles = [
+                obs for obs in world.obstacles
+                if obs.initially_known or (include_unknown_static_obstacles and not obs.is_dynamic)
+            ]
+            self.voxel_grid.stamp_obstacles(
+                mapped_obstacles, t=0.0, include_unknown=True, value=1
             )
-
-        self.voxel_grid = VoxelGrid3D(
-            bounds_min=grid_bounds_min,
-            bounds_max=grid_bounds_max,
-            resolution=world.resolution,
-            inflation_radius_m=inflation_radius,
-        )
-        # Optionally include static objects visible in the preflight scenario map.
-        mapped_obstacles = [
-            obs
-            for obs in world.obstacles
-            if obs.initially_known
-            or (include_unknown_static_obstacles and not obs.is_dynamic)
-        ]
-        self.voxel_grid.stamp_obstacles(
-            mapped_obstacles, t=0.0, include_unknown=True, value=1
-        )
 
         self.mapper = OpenCVObstacleMapper(
             ground_clearance_m=max(0.45, world.resolution * 0.5),
@@ -129,15 +176,11 @@ class NavigationPipeline:
         initial_plan_time_ms = 0.0
         route_distance = 0.0
         leg_start = self.world.start
-        for leg_goal in route_waypoints:
+        legs = plan_legs(self.planner, self.voxel_grid, self.world, route_waypoints,
+                         self.waypoint_spacing_m, self.fixed_height)
+        for leg_goal, plan in zip(route_waypoints, legs):
             route_distance += float(
                 np.linalg.norm(np.asarray(leg_goal) - np.asarray(leg_start))
-            )
-            plan = self.planner.plan(
-                leg_start,
-                leg_goal,
-                self.voxel_grid,
-                subdivide_max_step_m=self.waypoint_spacing_m,
             )
             initial_plan_time_ms += plan.planning_time_ms
             if not plan.success:
@@ -161,14 +204,29 @@ class NavigationPipeline:
 
         follow_path = getattr(self.backend, "follow_path", None)
         if not self.enable_dynamic_replanning and callable(follow_path):
+            publish_route = getattr(self.backend, "publish_route", None)
+            if callable(publish_route):
+                publish_route(initial_path)
             state = self.backend.reset()
             trajectory = [state.position]
-            flown_states = follow_path(initial_path[1:])
-            trajectory.extend(drone_state.position for drone_state in flown_states)
-            final_state = flown_states[-1] if flown_states else state
-            colliding, clearance = self.backend.check_collision()
+            flown_states = []
+            final_state = state
+            # Finish each leg explicitly. AirSim lookahead can cut through a turn
+            # and miss a pickup if both legs are sent as one continuous path.
+            for index, leg_path in enumerate(leg_paths):
+                samples = follow_path(leg_path[1:])
+                flown_states.extend(samples)
+                trajectory.extend(sample.position for sample in samples)
+                final_state = samples[-1] if samples else final_state
+                colliding, clearance = self.backend.check_collision()
+                stop_reason = getattr(self.backend, "stop_reason", "")
+                if colliding or stop_reason:
+                    break
+                if index < len(leg_paths) - 1 and math.dist(final_state.position, leg_path[-1]) > self.goal_tolerance_m:
+                    stop_reason = "Pickup not reached. Flight stopped."
+                    break
             reached_goal = (
-                float(
+                not colliding and not stop_reason and float(
                     np.linalg.norm(
                         np.asarray(final_state.position) - np.asarray(self.world.goal)
                     )
@@ -189,7 +247,7 @@ class NavigationPipeline:
                 )
                 for index, drone_state in enumerate([state, *flown_states])
             ]
-            termination_reason = (
+            termination_reason = stop_reason or (
                 "Collision detected; mission stopped"
                 if colliding
                 else "Reached all mission waypoints"
