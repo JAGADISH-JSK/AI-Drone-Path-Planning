@@ -2,7 +2,7 @@
 
 #  AI Drone Path Planning & Obstacle Avoidance
 
-**Plan, fly and monitor drone missions from your browser, with 3D A\* on a voxel grid.**
+**Plan, fly and replay Microsoft AirSim missions from your browser.**
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
@@ -27,9 +27,9 @@
 | 🗺️ **Interactive map** | Pan and zoom over obstacles, route, pickup, destination and live drone |
 | 🧭 **3D A\* planner** | 26-connected search with corner-cut prevention and line-of-sight smoothing |
 | 🛡️ **Safety margins** | Inflated voxel obstacles and lookahead collision checks |
-| 🎮 **Two backends** | Built-in virtual simulator or live Microsoft AirSim |
+| 🎮 **Two backends** | The dashboard uses AirSim only. The virtual simulator remains available for CLI and test workflows |
 | 📡 **Live telemetry** | Mapped objects, route status, remaining distance and completion |
-| ✈️ **Continuous flight** | One `moveOnPathAsync` command at a user-selected altitude |
+| ✈️ **Continuous flight** | One `moveOnPathAsync` command per leg at a user-selected altitude |
 
 ## 🧠 How It Works
 
@@ -112,7 +112,7 @@ requirements.txt          Python dependencies
 - Python 3.10+
 - Node.js 20.19+
 - npm
-- Microsoft AirSim only for live flight
+- Microsoft AirSim Blocks running in Multirotor mode with SimpleFlight and a compatible AirSim Python client for the dashboard
 
 ### 1. Create a Python environment
 
@@ -169,16 +169,19 @@ http://localhost:5173
 
 ## 🎮 Using the Dashboard
 
-1. Select **Virtual 3D** or **Microsoft AirSim**.
-2. Enter pickup X, Y, and Z coordinates.
-3. Enter destination X and Y coordinates.
-4. Set the AirSim flight altitude.
-5. Select **Plan route**.
-6. Review the route, obstacles, pickup, and destination.
-7. Select **Run mission**.
-8. Watch the live drone and mission output.
+1. Open the AirSim Blocks scene in Multirotor mode. Click **Refresh scene** if you started AirSim after opening the dashboard.
+2. Click or tap a location inside the dashed boundary on the scene map. Choose **Source**, **Pickup** or **Destination** in the popup. Set points in any order. Drag the map to pan.
+3. The source and destination are required. Pickup is optional. Choose the same role at a new location to move it, the pencil to edit coordinates, or × to clear it. X increases north, Y west and Z up. AirSim NED coordinates are (X, −Y, −Z).
+4. Set a flight altitude from 2 to 100 metres. Choose **Plan route** to validate all points and preview the dashed route. In Blocks, try source (8.9, −5.2), pickup (6.6, −34.2) and destination (44, −35) at 8 m.
+5. Select **Start flight**. AirSim places the drone at the source and takes off vertically. With a pickup, it verifies arrival within 1.2 m before starting the second leg automatically. Pickup is a navigation stop only.
+6. Watch the recorded path appear in green. **Stop flight** requests a hover. The first detected collision stops the route and appears as a red cross.
+7. Use **Replay** or drag the timeline to review the flight. **Save map** downloads a standalone SVG. **Data · JSON** exports scene geometry, positions, timestamps and flight results.
+8. Choose **Continue from C** after a three-point flight or **Continue from B** after a direct flight. The current source and altitude stay locked. Select a new destination and optional pickup on the map, plan, then fly. Choose **New mission** to start at a different source.
+9. The latest flight stays in server memory until another run or server restart. Save it before choosing **New mission**.
 
-The map supports dragging, zooming, and resetting the view.
+For the live simulation, bring the Blocks window forward. Press B for the external follow view or T to toggle the purple trace. The on-screen flight console shows the active leg and position. **Replay** only reviews saved samples in the browser.
+
+The map supports dragging, zooming, fitting the route and resetting to the full scene. The map and estimated clearance use static actor geometry. A drone already moving in AirSim should be stationary before starting a new flight.
 
 ## 🛩️ AirSim Mode
 
@@ -188,7 +191,7 @@ Start a Microsoft AirSim Unreal environment and confirm the RPC server is availa
 127.0.0.1:41451
 ```
 
-Install the optional Python client:
+Install the Python client in the backend environment:
 
 ```powershell
 python -m pip install airsim
@@ -201,9 +204,9 @@ AirSim mode:
 - Converts actor positions and scales into approximate 3D obstacles.
 - Builds scene-derived map bounds.
 - Uses static 3D A* planning.
-- Executes one continuous `moveOnPathAsync` route.
+- Executes one continuous `moveOnPathAsync` command per leg.
 - Keeps the selected altitude constant.
-- Repositions to the entered pickup before every mission.
+- Places the simulated vehicle at the selected X and Y before vertical takeoff. This changes the simulated pose without resetting the world.
 - Polls live position for dashboard updates.
 
 Unsupported scene objects are omitted. Scene actor dimensions are approximations and are not collision-proof.
@@ -233,6 +236,7 @@ npm run build
 | `GET` | `/api/airsim/live-state` | Read live mission status |
 | `POST` | `/api/plan` | Calculate a route |
 | `POST` | `/api/missions` | Run a mission |
+| `POST` | `/api/airsim/stop` | Stop the active AirSim route and request hover |
 
 Interactive API documentation:
 

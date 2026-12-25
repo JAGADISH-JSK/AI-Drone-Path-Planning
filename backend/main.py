@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import math
+from uuid import uuid4
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Event
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from src.environment.models import Obstacle3D, ObstacleShape, WorldSpec
 from src.environment.voxel_grid import VoxelGrid3D
 from src.planning.astar_3d import AStar3DPlanner
-from src.planning.replanner import MissionResult, NavigationPipeline
+from src.planning.replanner import MissionResult, NavigationPipeline, flight_grid, plan_legs
 from src.simulation.airsim_backend import (
     AirSimBackend,
     check_airsim_status,
@@ -27,15 +28,8 @@ Point3D = tuple[float, float, float]
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 _live_mission_lock = Lock()
-_live_mission_state: dict[str, object] = {
-    "status": "idle",
-    "position": None,
-    "message": "",
-    "route_planned": False,
-    "objects_detected": 0,
-    "destination_reached": False,
-    "distance_to_goal_m": None,
-}
+_flight_lock = Lock()
+_stop = Event()
 
 app = FastAPI(
     title="AI Drone Path Planning API",
@@ -55,14 +49,23 @@ app.add_middleware(
 
 
 class MissionRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     scenario_name: str = Field(min_length=1)
     start: Point3D
     goal: Point3D
+    pickup: Point3D | None = None
     dynamic_replanning: bool = True
     backend: str = Field(default="virtual", pattern="^(virtual|airsim)$")
     flight_altitude_m: float = Field(default=2.0, ge=2.0, le=100.0)
+    continue_from: str | None = None
+
+    def pickup_at_altitude(self) -> Point3D | None:
+        if self.pickup is None:
+            return None
+        if self.backend != "airsim":
+            return self.pickup
+        return (*self.pickup[:2], self.flight_altitude_m)
 
 
 class PlanRequest(MissionRequest):
@@ -100,13 +103,30 @@ class AirSimSceneResponse(ScenarioResponse):
 
 
 class AirSimLiveStateResponse(BaseModel):
-    status: str
-    position: Point3D | None
-    message: str
-    route_planned: bool
-    objects_detected: int
-    destination_reached: bool
-    distance_to_goal_m: float | None
+    id: str = ""
+    status: str = "idle"
+    start: Point3D | None = None
+    pickup: Point3D | None = None
+    pickup_reached: bool = False
+    goal: Point3D | None = None
+    position: Point3D | None = None
+    message: str = ""
+    route_planned: bool = False
+    objects_detected: int = 0
+    destination_reached: bool = False
+    distance_to_goal_m: float | None = None
+    path: list[Point3D] = Field(default_factory=list)
+    prior_starts: list[Point3D] = Field(default_factory=list)
+    leg_indices: list[int] = Field(default_factory=list)
+    trajectory: list[Point3D] = Field(default_factory=list)
+    timestamps: list[float] = Field(default_factory=list)
+    distance_m: float = 0
+    min_clearance_m: float | None = None
+    collision_position: Point3D | None = None
+    collision_object: str = ""
+
+
+_live = AirSimLiveStateResponse()
 
 
 class PlanResponse(BaseModel):
@@ -174,6 +194,15 @@ def _world_for_request(request: MissionRequest) -> WorldSpec:
         flight_altitude_m = request.flight_altitude_m
         world.start = (request.start[0], request.start[1], flight_altitude_m)
         world.goal = (request.goal[0], request.goal[1], flight_altitude_m)
+        if request.continue_from:
+            with _live_mission_lock:
+                if (_live.id != request.continue_from or not _live.destination_reached
+                        or _live.goal != world.start):
+                    raise HTTPException(409, "The previous destination has changed. Refresh the console.")
+            if math.dist(current_position, world.start) > 1.2:
+                raise HTTPException(409, "The drone moved away from the previous destination. Start a new mission.")
+            # Depart where AirSim actually settled. Retain the selected cruise height.
+            world.start = (*current_position[:2], flight_altitude_m)
     return world
 
 
@@ -181,54 +210,63 @@ def _dynamic_replanning_enabled(request: MissionRequest) -> bool:
     return request.backend == "virtual" and request.dynamic_replanning
 
 
-def _set_live_mission_state(
-    status: str,
-    position: Point3D | None,
-    message: str = "",
-    *,
-    route_planned: bool | None = None,
-    objects_detected: int | None = None,
-    destination_reached: bool | None = None,
-    distance_to_goal_m: float | None = None,
-) -> None:
-    with _live_mission_lock:
-        _live_mission_state["status"] = status
-        _live_mission_state["position"] = position
-        _live_mission_state["message"] = message
-        if route_planned is not None:
-            _live_mission_state["route_planned"] = route_planned
-        if objects_detected is not None:
-            _live_mission_state["objects_detected"] = objects_detected
-        if destination_reached is not None:
-            _live_mission_state["destination_reached"] = destination_reached
-        if distance_to_goal_m is not None:
-            _live_mission_state["distance_to_goal_m"] = distance_to_goal_m
-
-
 class _LiveAirSimBackend(AirSimBackend):
+    continuing = False
+    elapsed_before_leg = 0.0
+    last_overlay = -1.0
+    legs_started = 0
+
+    def publish_route(self, path):
+        with _live_mission_lock:
+            _live.path.extend(path)
+
+    def overlay(self, message):
+        try:
+            self.client.simPrintLogMessage("Flight console  ", message, 0)
+        except Exception:
+            # Some AirSim builds omit the on-screen logging RPC.
+            self.last_overlay = math.inf
+
+    def _record(self, state):
+        with _live_mission_lock:
+            if _live.trajectory:
+                _live.distance_m += math.dist(_live.trajectory[-1], state.position)
+            _live.trajectory.append(state.position)
+            _live.timestamps.append(self.elapsed_before_leg + state.timestamp)
+            _live.position = state.position
+            _live.distance_to_goal_m = math.dist(state.position, self.world.goal)
+            _live.min_clearance_m = min(
+                self._min_clearance,
+                _live.min_clearance_m if _live.min_clearance_m is not None else math.inf,
+            )
+            _live.collision_position = self.collision_position
+            _live.collision_object = self.collision_object
+            leg = len(_live.leg_indices)
+        if state.timestamp - self.last_overlay >= 0.5:
+            self.last_overlay = state.timestamp
+            x, y, z = state.position
+            self.overlay(f"Leg {leg}   X {x:.1f}   Y {y:.1f}   Z {z:.1f} m")
+
     def reset(self):
-        _set_live_mission_state("running", self.get_drone_state().position, "Repositioning to pickup...")
-        state = super().reset()
-        _set_live_mission_state("running", state.position, "Following planned route")
+        with _live_mission_lock:
+            _live.route_planned = True
+            _live.message = "Resuming flight" if self.continuing else "Launching at the selected source"
+        state = self.resume_here() if self.continuing else super().reset()
+        self._record(state)
         return state
 
-    def step_towards(self, target: Point3D, dt: float):
-        state = super().step_towards(target, dt)
-        _set_live_mission_state("running", state.position)
-        return state
+    def follow_path(self, path, on_state=None):
+        with _live_mission_lock:
+            if self.legs_started:
+                _live.pickup_reached = True
+                _live.leg_indices.append(len(_live.trajectory))
+                _live.message = "Pickup reached · Flying to destination"
+            else:
+                _live.message = "Flying to pickup" if _live.pickup else "Following route"
+            self.legs_started += 1
 
-    def follow_path(self, path: list[Point3D], on_state=None):
         def publish(state):
-            distance_to_goal_m = float(
-                math.dist(state.position, self.world.goal)
-            )
-            _set_live_mission_state(
-                "running",
-                state.position,
-                "Following planned route",
-                destination_reached=distance_to_goal_m <= 1.2,
-                distance_to_goal_m=distance_to_goal_m,
-            )
+            self._record(state)
             if on_state is not None:
                 on_state(state)
 
@@ -335,120 +373,132 @@ def airsim_scene() -> AirSimSceneResponse:
 @app.get("/api/airsim/live-state", response_model=AirSimLiveStateResponse)
 def airsim_live_state() -> AirSimLiveStateResponse:
     with _live_mission_lock:
-        status = str(_live_mission_state["status"])
-        position = _live_mission_state["position"]
-        message = str(_live_mission_state["message"])
-        route_planned = bool(_live_mission_state["route_planned"])
-        objects_detected = int(_live_mission_state["objects_detected"])
-        destination_reached = bool(_live_mission_state["destination_reached"])
-        distance_to_goal_m = _live_mission_state["distance_to_goal_m"]
-    return AirSimLiveStateResponse(
-        status=status,
-        position=position if isinstance(position, tuple) else None,
-        message=message,
-        route_planned=route_planned,
-        objects_detected=objects_detected,
-        destination_reached=destination_reached,
-        distance_to_goal_m=(
-            float(distance_to_goal_m)
-            if isinstance(distance_to_goal_m, (int, float))
-            else None
-        ),
-    )
+        return _live.model_copy(deep=True)
+
+
+@app.post("/api/airsim/stop")
+def stop_flight():
+    with _live_mission_lock:
+        if _live.status != "running":
+            raise HTTPException(409, "There is no active flight.")
+        _stop.set()
+    return {"status": "stopping"}
 
 
 @app.post("/api/plan", response_model=PlanResponse)
 def plan(request: PlanRequest) -> PlanResponse:
     world = _world_for_request(request)
-    grid_bounds_min = world.bounds_min
-    grid_bounds_max = world.bounds_max
     if request.backend == "airsim":
-        flight_altitude_m = world.start[2]
-        grid_bounds_min = (
-            world.bounds_min[0],
-            world.bounds_min[1],
-            flight_altitude_m - 0.5,
+        try:
+            grid = flight_grid(world, world.start[2])
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+    else:
+        grid = VoxelGrid3D(
+            bounds_min=world.bounds_min, bounds_max=world.bounds_max,
+            resolution=world.resolution, inflation_radius_m=world.drone_radius + 1.0,
         )
-        grid_bounds_max = (
-            world.bounds_max[0],
-            world.bounds_max[1],
-            flight_altitude_m + 0.5,
-        )
-    grid = VoxelGrid3D(
-        bounds_min=grid_bounds_min,
-        bounds_max=grid_bounds_max,
-        resolution=world.resolution,
-        inflation_radius_m=world.drone_radius + 1.0,
-    )
-    mapped_obstacles = [
-        obstacle
-        for obstacle in world.obstacles
-        if obstacle.initially_known
-        or (request.include_unknown_static_obstacles and not obstacle.is_dynamic)
-    ]
-    grid.stamp_obstacles(mapped_obstacles, t=0.0, include_unknown=True, value=1)
-    result = AStar3DPlanner(connectivity=26, heuristic_weight=1.0).plan(
-        request.start,
-        request.goal,
-        grid,
-        subdivide_max_step_m=3.0 if request.backend == "airsim" else 1.5,
-    )
+        mapped_obstacles = [
+            o for o in world.obstacles
+            if o.initially_known or (request.include_unknown_static_obstacles and not o.is_dynamic)
+        ]
+        grid.stamp_obstacles(mapped_obstacles, include_unknown=True)
+    pickup = request.pickup_at_altitude()
+    stops = [pickup, world.goal] if pickup else [world.goal]
+    airsim = request.backend == "airsim"
+    try:
+        legs = plan_legs(AStar3DPlanner(connectivity=26, heuristic_weight=1.0),
+                         grid, world, stops, 3.0 if airsim else 1.5, airsim)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    success = legs[-1].success
     return PlanResponse(
-        success=result.success,
-        path=result.path,
-        raw_path=result.raw_path,
-        nodes_expanded=result.nodes_expanded,
-        planning_time_ms=result.planning_time_ms,
-        path_length_m=result.path_length_m,
-        message=result.message,
+        success=success,
+        path=[p for i, leg in enumerate(legs) for p in leg.path[int(i > 0):]] if success else [],
+        raw_path=[p for i, leg in enumerate(legs) for p in leg.raw_path[int(i > 0):]] if success else [],
+        nodes_expanded=sum(leg.nodes_expanded for leg in legs),
+        planning_time_ms=sum(leg.planning_time_ms for leg in legs),
+        path_length_m=sum(leg.path_length_m for leg in legs) if success else 0,
+        message=legs[-1].message,
     )
 
 
 @app.post("/api/missions", response_model=MissionResponse)
 def run_mission(request: MissionRequest) -> MissionResponse:
     world = _world_for_request(request)
+    pickup = request.pickup_at_altitude()
+    intermediate = [pickup] if pickup else []
+    if request.backend != "airsim":
+        return _serialize_mission(NavigationPipeline(
+            world=world, enable_dynamic_replanning=_dynamic_replanning_enabled(request),
+            capture_visuals=False, include_unknown_static_obstacles=True,
+        ).run_mission(intermediate_waypoints=intermediate))
+
+    global _live
+    if not _flight_lock.acquire(blocking=False):
+        raise HTTPException(409, "An AirSim flight is already running.")
+    backend = None
     try:
-        backend = _LiveAirSimBackend(world) if request.backend == "airsim" else None
-        if request.backend == "airsim":
-            initial_state = backend.get_drone_state()
-            _set_live_mission_state(
-                "running",
-                initial_state.position,
-                "Repositioning to pickup...",
-                route_planned=True,
-                objects_detected=len(world.obstacles),
-                destination_reached=False,
-                distance_to_goal_m=float(
-                    math.dist(initial_state.position, world.goal)
-                ),
-            )
-        result = NavigationPipeline(
-            world=world,
-            backend=backend,
-            enable_dynamic_replanning=_dynamic_replanning_enabled(request),
-            capture_visuals=False,
-            include_unknown_static_obstacles=True,
-            fixed_altitude_m=world.start[2] if request.backend == "airsim" else None,
-        ).run_mission()
-        if request.backend == "airsim":
-            _set_live_mission_state(
-                "complete",
-                result.trajectory[-1] if result.trajectory else world.start,
-                result.termination_reason,
-                route_planned=True,
-                objects_detected=len(world.obstacles),
-                destination_reached=result.reached_goal,
-                distance_to_goal_m=(
-                    float(math.dist(result.trajectory[-1], world.goal))
-                    if result.trajectory
-                    else None
-                ),
-            )
+        with _live_mission_lock:
+            if request.continue_from and request.continue_from != _live.id:
+                raise HTTPException(409, "Flight changed during planning. Refresh the console.")
+            _stop.clear()
+            if request.continue_from:
+                if _live.start is not None:
+                    _live.prior_starts.append(_live.start)
+                if _live.pickup is not None:
+                    _live.prior_starts.append(_live.pickup)
+                _live.start = _live.goal
+            else:
+                _live = AirSimLiveStateResponse(start=world.start)
+            _live.leg_indices.append(len(_live.trajectory))
+            _live.id = uuid4().hex
+            _live.pickup = pickup
+            _live.pickup_reached = False
+            _live.goal = world.goal
+            _live.status = "running"
+            _live.message = "Checking route"
+            _live.objects_detected = len(world.obstacles)
+            _live.route_planned = False
+            _live.destination_reached = False
+            _live.distance_to_goal_m = math.dist(world.start, world.goal)
+        backend = _LiveAirSimBackend(world)
+        backend.stop_requested = _stop
+        backend.continuing = bool(request.continue_from)
+        backend.elapsed_before_leg = _live.timestamps[-1] if _live.timestamps else 0
+        pipeline = NavigationPipeline(
+            world=world, backend=backend, enable_dynamic_replanning=False,
+            capture_visuals=False, fixed_altitude_m=world.start[2], waypoint_spacing_m=3.0,
+        )
+        result = pipeline.run_mission(intermediate_waypoints=intermediate)
+        backend.overlay("Destination reached" if result.success else result.termination_reason)
+        with _live_mission_lock:
+            _live.status = "complete" if result.success else "stopped" if _stop.is_set() else "error"
+            _live.message = result.termination_reason
+            _live.destination_reached = result.success
+            _live.collision_position = backend.collision_position
+            _live.collision_object = backend.collision_object
         return _serialize_mission(result)
-    except Exception as exc:
-        if request.backend == "airsim":
-            _set_live_mission_state("error", world.start, str(exc))
+    except HTTPException:
         raise
+    except Exception as exc:
+        with _live_mission_lock:
+            _live.status = "stopped" if _stop.is_set() else "error"
+            _live.message = str(exc)
+            if backend:
+                _live.collision_position = backend.collision_position
+                _live.collision_object = backend.collision_object
+        if backend and _live.route_planned:
+            try:
+                backend.client.cancelLastTask(backend.vehicle_name)
+                backend.client.hoverAsync(vehicle_name=backend.vehicle_name).get()
+            except Exception:
+                pass  # Preserve the original simulator error if the connection was lost.
+        raise HTTPException(422 if isinstance(exc, ValueError) else 503, str(exc)) from exc
+    finally:
+        _flight_lock.release()
+        if backend:
+            backend.client.client.close()
 
 
 if FRONTEND_DIST.exists():

@@ -1,76 +1,48 @@
-export type Point3D = [number, number, number]
+export type Point = [number, number, number]
+export const roles = { start: 'Source', pickup: 'Pickup', goal: 'Destination' } as const
+export type Endpoint = keyof typeof roles
+export const endpoints = Object.keys(roles) as Endpoint[]
+export const letter = (i: number) => i < 26 ? String.fromCharCode(65 + i) : String(i + 1)
 
 export interface Obstacle {
   id: string
-  center: Point3D
-  size: Point3D
+  center: Point
+  size: Point
   shape: 'box' | 'cylinder' | 'sphere'
-  is_dynamic: boolean
-  initially_known: boolean
-  color: string
 }
 
-export interface Scenario {
-  name: string
-  description: string
-  bounds_min: Point3D
-  bounds_max: Point3D
-  resolution: number
-  start: Point3D
-  goal: Point3D
+export interface Scene {
+  bounds_min: Point
+  bounds_max: Point
   obstacles: Obstacle[]
+  current_position: Point
 }
 
-export interface AirSimStatus {
-  connected: boolean
+export interface Flight {
+  id: string
+  status: 'idle' | 'running' | 'complete' | 'stopped' | 'error'
+  start: Point | null
+  pickup: Point | null
+  pickup_reached: boolean
+  goal: Point | null
+  position: Point | null
   message: string
-}
-
-export interface AirSimScene extends Scenario {
-  current_position: Point3D
-}
-
-export interface AirSimLiveState {
-  status: 'idle' | 'running' | 'complete' | 'error'
-  position: Point3D | null
-  message: string
-  route_planned: boolean
-  objects_detected: number
   destination_reached: boolean
   distance_to_goal_m: number | null
+  path: Point[]
+  prior_starts: Point[]
+  leg_indices: number[]
+  trajectory: Point[]
+  timestamps: number[]
+  distance_m: number
+  min_clearance_m: number | null
+  collision_position: Point | null
+  collision_object: string
 }
 
-export interface PlanResult {
+export interface Plan {
   success: boolean
-  path: Point3D[]
-  raw_path: Point3D[]
-  nodes_expanded: number
-  planning_time_ms: number
+  path: Point[]
   path_length_m: number
   message: string
-}
-
-export interface MissionStep {
-  timestamp: number
-  position: Point3D
-  active_path: Point3D[]
-  obstacle_positions: Record<string, Point3D>
-  replanned_this_step: boolean
-}
-
-export interface MissionResult {
-  success: boolean
-  reached_goal: boolean
-  collision_count: number
-  total_path_length_m: number
-  straight_line_distance_m: number
-  navigation_time_s: number
-  initial_plan_time_ms: number
-  mean_replan_time_ms: number
-  max_replan_time_ms: number
-  min_clearance_m: number
-  termination_reason: string
-  initial_path: Point3D[]
-  trajectory: Point3D[]
-  steps: MissionStep[]
 }

@@ -1,62 +1,26 @@
-import type { AirSimLiveState, AirSimScene, AirSimStatus, MissionResult, PlanResult, Scenario } from './types'
+import type { Flight, Plan, Point, Scene } from './types'
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-  })
-
+async function request<T>(path: string, body?: object): Promise<T> {
+  const response = await fetch('/api/' + path, body ? {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  } : { cache: 'no-store' })
   if (!response.ok) {
-    const body = await response.json().catch(() => null)
-    throw new Error(body?.detail ?? `Request failed with status ${response.status}`)
+    const error = await response.json().catch(() => null)
+    throw new Error(typeof error?.detail === 'string' ? error.detail : 'Request failed (' + response.status + ')')
   }
-
-  return response.json() as Promise<T>
+  return response.json()
 }
 
-export function getScenarios() {
-  return request<Scenario[]>('/scenarios')
-}
+const mission = (start: Point, goal: Point, pickup: Point | null, continue_from?: string) => ({
+  scenario_name: 'AirSim Live Scene', backend: 'airsim', dynamic_replanning: false,
+  start, goal, pickup, continue_from, flight_altitude_m: start[2],
+})
 
-export function getAirSimStatus() {
-  return request<AirSimStatus>('/airsim/status')
-}
-
-export function getAirSimScene() {
-  return request<AirSimScene>('/airsim/scene')
-}
-
-export function getAirSimLiveState() {
-  return request<AirSimLiveState>('/airsim/live-state')
-}
-
-export function planMission(payload: {
-  scenario_name: string
-  start: [number, number, number]
-  goal: [number, number, number]
-  dynamic_replanning: boolean
-  backend: 'virtual' | 'airsim'
-  flight_altitude_m: number
-}) {
-  return request<PlanResult>('/plan', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  })
-}
-
-export function runMission(payload: {
-  scenario_name: string
-  start: [number, number, number]
-  goal: [number, number, number]
-  dynamic_replanning: boolean
-  backend: 'virtual' | 'airsim'
-  flight_altitude_m: number
-}) {
-  return request<MissionResult>('/missions', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  })
-}
+export const readScene = () => request<Scene>('airsim/scene')
+export const readFlight = () => request<Flight>('airsim/live-state')
+export const readStatus = () => request<{connected: boolean}>('airsim/status')
+export const preview = (...args: Parameters<typeof mission>) => request<Plan>('plan', mission(...args))
+export const fly = (...args: Parameters<typeof mission>) => request<{success: boolean}>('missions', mission(...args))
+export const stop = () => request('airsim/stop', {})
