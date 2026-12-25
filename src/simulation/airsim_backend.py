@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import math
 import socket
-import threading
+import time
+from threading import Event
 import numpy as np
 
 from src.environment.models import (
@@ -23,7 +24,7 @@ def check_airsim_status(host: str = "127.0.0.1", port: int = 41451, timeout_s: f
     except ImportError:
         return (
             False,
-            "Python `airsim` package is not installed in this environment (built-in 3D simulator is active).",
+            "Install the AirSim Python client in this environment.",
         )
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -140,10 +141,14 @@ def get_airsim_scene_snapshot(
     except ImportError as exc:
         raise RuntimeError("The AirSim Python client is not installed.") from exc
 
-    client = airsim.MultirotorClient(ip=host)
-    client.confirmConnection()
-    obstacles = scene_objects_to_obstacles(client)
-    state = client.getMultirotorState()
+    client = airsim.MultirotorClient(ip=host, timeout_value=8)
+    try:
+        obstacles = scene_objects_to_obstacles(client)
+        state = client.getMultirotorState()
+    except Exception as exc:
+        raise RuntimeError(f"Cannot read the AirSim scene: {exc}") from exc
+    finally:
+        client.client.close()
     position = state.kinematics_estimated.position
     current_position = AirSimBackend._ned_to_world(
         (position.x_val, position.y_val, position.z_val)
@@ -183,14 +188,20 @@ class AirSimBackend:
         self.vehicle_name = vehicle_name
         self.camera_name = camera_name
         self.speed_mps = min(max(world.cruise_speed_mps, 0.1), self.MAX_FLIGHT_SPEED_MPS)
-        self.client = airsim.MultirotorClient(ip=host)
-        self.client.confirmConnection()
+        self.client = airsim.MultirotorClient(ip=host, timeout_value=12)
         self._sim_time = 0.0
         self._collided = False
+        self.collision_object = ""
+        self.collision_position = None
+        self.stop_requested = Event()
+        self.stop_reason = ""
+        self._origin_ns = None
+        self._collision_stamp = None
+        self._min_clearance = math.inf
 
     @staticmethod
     def _world_to_ned(pt: tuple[float, float, float]) -> tuple[float, float, float]:
-        # World: +X North/East, +Y Left, +Z Up  ->  AirSim NED: +X, -Y, -Z
+        # Dashboard: +X north, +Y west, +Z up. AirSim: north, east, down.
         return (float(pt[0]), float(-pt[1]), float(-pt[2]))
 
     @staticmethod
@@ -198,26 +209,66 @@ class AirSimBackend:
         return (float(pt[0]), float(-pt[1]), float(-pt[2]))
 
     def reset(self) -> DroneState:
+        """Place SimpleFlight at the selected XY, launch vertically and verify before routing."""
+        if self.client.simIsPause():
+            raise RuntimeError("Resume AirSim before starting a flight.")
+        if self.stop_requested.is_set():
+            raise RuntimeError("Flight cancelled before launch.")
+        airsim = self._airsim
         self.client.enableApiControl(True, self.vehicle_name)
-        self.client.armDisarm(True, self.vehicle_name)
-        self.client.takeoffAsync(vehicle_name=self.vehicle_name).join()
+        if not self.client.armDisarm(True, self.vehicle_name):
+            raise RuntimeError("AirSim could not arm the simulated drone.")
         sx, sy, sz = self._world_to_ned(self.world.start)
-        self.client.moveToPositionAsync(
-            sx, sy, sz, self.speed_mps, vehicle_name=self.vehicle_name
-        ).join()
         self._sim_time = 0.0
+        self._origin_ns = None
+        self._min_clearance = math.inf
         self._collided = False
-        return self.get_drone_state()
+        self.collision_object = ""
+        self.collision_position = None
+        self._collision_stamp = self.client.simGetCollisionInfo(self.vehicle_name).time_stamp
+        # AirSim's takeoff climbs 1.5 m. Skip collision testing only for the
+        # discontinuous pose change, never for takeoff or the route itself.
+        pose = airsim.Pose(airsim.Vector3r(sx, sy, sz + 1.5), airsim.to_quaternion(0, 0, 0))
+        self.client.simSetVehiclePose(pose, True, vehicle_name=self.vehicle_name)
+        self.client.takeoffAsync(timeout_sec=8, vehicle_name=self.vehicle_name).get()
+        state = self.get_drone_state()
+        if state.collided or math.dist(state.position, self.world.start) > 0.5:
+            raise RuntimeError("AirSim could not establish the selected start. Flight aborted.")
+        if self.stop_requested.is_set():
+            raise RuntimeError("Flight stopped at the start.")
+        return state
+
+    def resume_here(self) -> DroneState:
+        """Continue from an airborne pickup without changing the simulated pose."""
+        if self.client.simIsPause() or self.stop_requested.is_set():
+            raise RuntimeError("Cannot continue while AirSim is paused or the flight is stopped.")
+        ms = self.client.getMultirotorState(vehicle_name=self.vehicle_name)
+        if ms.landed_state != self._airsim.LandedState.Flying:
+            raise RuntimeError("The drone has landed. Start a new mission.")
+        self.client.enableApiControl(True, self.vehicle_name)
+        self._collision_stamp = self.client.simGetCollisionInfo(self.vehicle_name).time_stamp
+        state = self.get_drone_state()
+        if state.collided or math.dist(state.position, self.world.start) > 1.2:
+            raise RuntimeError("Drone moved away from the source during planning.")
+        return state
 
     def get_drone_state(self) -> DroneState:
         ms = self.client.getMultirotorState(vehicle_name=self.vehicle_name)
+        if self._origin_ns is None:
+            self._origin_ns = ms.timestamp
+        self._sim_time = max(0.0, (ms.timestamp - self._origin_ns) / 1e9)
         pos_ned = ms.kinematics_estimated.position
         vel_ned = ms.kinematics_estimated.linear_velocity
         orient = ms.kinematics_estimated.orientation
         _, _, yaw_ned = self._airsim.to_eularian_angles(orient)
         pos_w = self._ned_to_world((pos_ned.x_val, pos_ned.y_val, pos_ned.z_val))
         vel_w = self._ned_to_world((vel_ned.x_val, vel_ned.y_val, vel_ned.z_val))
-        collided, clearance = self.check_collision()
+        collided, _ = self.check_collision()
+        clearance = min(
+            (o.distance_to_point(pos_w, self._sim_time) for o in self.world.obstacles),
+            default=math.inf,
+        ) - self.world.drone_radius
+        self._min_clearance = min(self._min_clearance, clearance)
         return DroneState(
             position=pos_w,
             velocity=vel_w,
@@ -317,7 +368,9 @@ class AirSimBackend:
         path: list[tuple[float, float, float]],
         on_state=None,
     ) -> list[DroneState]:
-        if len(path) < 2:
+        if not path or self.stop_requested.is_set():
+            if self.stop_requested.is_set():
+                self.stop_reason = "Flight stopped"
             state = self.get_drone_state()
             if on_state is not None:
                 on_state(state)
@@ -330,7 +383,8 @@ class AirSimBackend:
             )
             for point in path
         ]
-        path_length_m = sum(
+        start = getattr(self, "_last_path_position", self.world.start)
+        path_length_m = math.dist(start, path[0]) + sum(
             math.dist(path[index - 1], path[index])
             for index in range(1, len(path))
         )
@@ -341,41 +395,48 @@ class AirSimBackend:
             timeout_sec=timeout_s,
             drivetrain=self._airsim.DrivetrainType.ForwardOnly,
             yaw_mode=self._airsim.YawMode(False, 0.0),
+            lookahead=1.5,
+            adaptive_lookahead=0,
             vehicle_name=self.vehicle_name,
         )
-
-        completed = threading.Event()
-
-        def wait_for_completion() -> None:
-            try:
-                future.join()
-            finally:
-                completed.set()
-
-        waiter = threading.Thread(target=wait_for_completion, daemon=True)
-        waiter.start()
+        # msgpack-rpc-python copies the session timeout to each future and
+        # offers no public per-call setter. Extend only this long-running RPC.
+        future._timeout = math.ceil(timeout_s + 5)
+        # Polling state services the same msgpack RPC loop as moveOnPath.
+        # Never run the client's Tornado loop from two threads.
+        completed = Event()
+        future.attach_callback(lambda _: completed.set())
         states: list[DroneState] = []
-        while not completed.wait(0.2):
-            self._sim_time += 0.2
+        deadline = time.monotonic() + timeout_s + 5
+        while True:
             state = self.get_drone_state()
             states.append(state)
             if on_state is not None:
                 on_state(state)
-        waiter.join()
-
-        final_state = self.get_drone_state()
-        if not states or states[-1].position != final_state.position:
-            states.append(final_state)
-        if on_state is not None and states:
-            on_state(states[-1])
+            if state.collided or self.stop_requested.is_set() or time.monotonic() > deadline:
+                self.stop_reason = (
+                    "Collision detected" if state.collided else
+                    "Flight stopped" if self.stop_requested.is_set() else "Flight timed out"
+                )
+                self.client.cancelLastTask(self.vehicle_name)
+                self.client.hoverAsync(vehicle_name=self.vehicle_name).get()
+                break
+            if completed.is_set():
+                future.get()
+                break
+            time.sleep(0.12)
+        self._last_path_position = states[-1].position
         return states
 
     def check_collision(self) -> tuple[bool, float]:
         info = self.client.simGetCollisionInfo(vehicle_name=self.vehicle_name)
-        has_collided = bool(info.has_collided)
-        if has_collided:
+        # A brief collision can be over between polls. AirSim retains its timestamp.
+        if self._collision_stamp is not None and info.time_stamp != self._collision_stamp and not self._collided:
             self._collided = True
-        return (self._collided or has_collided, 0.0 if has_collided else math.inf)
+            self.collision_object = info.object_name
+            p = info.position
+            self.collision_position = self._ned_to_world((p.x_val, p.y_val, p.z_val))
+        return self._collided, 0.0 if self._collided else self._min_clearance
 
     def get_active_obstacles(self) -> list[tuple[Obstacle3D, tuple[float, float, float]]]:
         return [(obs, obs.position_at(self._sim_time)) for obs in self.world.obstacles if obs.is_active(self._sim_time)]

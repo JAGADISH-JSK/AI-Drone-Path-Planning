@@ -252,8 +252,14 @@ def test_airsim_reset_repositions_to_requested_pickup_without_scene_reset():
     backend.speed_mps = 2.0
     backend._sim_time = 0.0
     backend._collided = True
-    backend._airsim = SimpleNamespace()
+    backend._airsim = SimpleNamespace(
+        Pose=lambda pt, q: (pt, q), Vector3r=lambda *xyz: xyz,
+        to_quaternion=lambda *angles: angles,
+    )
+    backend.stop_requested = Mock()
+    backend.stop_requested.is_set.return_value = False
     backend.client = Mock()
+    backend.client.simIsPause.return_value = False
     backend.get_drone_state = Mock(
         return_value=DroneState(position=world.start, timestamp=0.0)
     )
@@ -264,8 +270,10 @@ def test_airsim_reset_repositions_to_requested_pickup_without_scene_reset():
     backend.client.reset.assert_not_called()
     backend.client.enableApiControl.assert_called_once_with(True, "")
     backend.client.armDisarm.assert_called_once_with(True, "")
-    command = backend.client.moveToPositionAsync.call_args
-    assert command.args[:4] == (12.0, -8.0, -3.0, 2.0)
+    command = backend.client.simSetVehiclePose.call_args
+    assert command.args[0][0] == (12.0, -8.0, -1.5)
+    backend.client.takeoffAsync.assert_called_once()
+    backend.client.moveToPositionAsync.assert_not_called()
     assert state.position == world.start
     assert not backend._collided
 
@@ -289,7 +297,11 @@ def test_airsim_uses_one_continuous_path_command():
         YawMode=lambda is_rate, yaw_or_rate: (is_rate, yaw_or_rate),
     )
     backend.client = Mock()
-    backend.client.moveOnPathAsync.return_value = SimpleNamespace(join=Mock())
+    backend.stop_requested = Mock()
+    backend.stop_requested.is_set.return_value = False
+    backend.client.moveOnPathAsync.return_value = SimpleNamespace(
+        attach_callback=lambda callback: callback(None), get=Mock()
+    )
     backend.get_drone_state = Mock(
         return_value=DroneState(position=world.goal, timestamp=1.0)
     )
